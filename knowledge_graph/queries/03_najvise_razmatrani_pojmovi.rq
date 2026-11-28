@@ -1,0 +1,14 @@
+# Pojmovi koje razmatra najviše stranica, sa svim engleskim oznakama (altLabel)
+PREFIX ek:   <https://beyng.com/kg/ontology#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?pojam (COUNT(DISTINCT ?stranica) AS ?stranica_broj)
+       (GROUP_CONCAT(DISTINCT ?en; separator=" | ") AS ?engleski)
+WHERE {
+  ?stranica ek:discussesConcept ?c .
+  ?c skos:prefLabel ?pojam .
+  OPTIONAL { ?c skos:altLabel ?en . FILTER(lang(?en) = "en") }
+}
+GROUP BY ?pojam
+ORDER BY DESC(?stranica_broj)
+LIMIT 25

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Ereignis KG – interaktivni graf znanja</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/*__VIS__*/</script>
+<style>
+  :root { --bg:#f7f6f2; --panel:#ffffff; --line:#e2dfd6; --text:#26251f; --muted:#6b6960; --accent:#3c3489; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--text); background:var(--bg); }
+  header { display:flex; align-items:baseline; gap:16px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
+  header h1 { font-size:17px; margin:0; font-weight:600; }
+  header .meta { color:var(--muted); font-size:12.5px; }
+  main { display:grid; grid-template-columns: 300px 1fr 380px; height: calc(100vh - 46px); }
+  aside { overflow:auto; padding:12px 14px; background:var(--panel); }
+  aside.left { border-right:1px solid var(--line); }
+  aside.right { border-left:1px solid var(--line); }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:16px 0 6px; font-weight:600; }
+  h2:first-child { margin-top:0; }
+  input[type=search] { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font-size:14px; }
+  #results { list-style:none; margin:6px 0 0; padding:0; max-height:240px; overflow:auto; }
+  #results li { padding:4px 6px; border-radius:5px; cursor:pointer; display:flex; gap:6px; align-items:center; }
+  #results li:hover { background:#f0eee8; }
+  .dot { width:10px; height:10px; border-radius:50%; flex:none; display:inline-block; }
+  .tlabel { color:var(--muted); font-size:11.5px; margin-left:auto; white-space:nowrap; }
+  .row { display:flex; gap:8px; align-items:center; margin:4px 0; flex-wrap:wrap; }
+  .chk { display:flex; align-items:center; gap:6px; font-size:13px; margin:2px 0; cursor:pointer; }
+  .chk .n { color:var(--muted); font-size:11.5px; margin-left:auto; }
+  button { border:1px solid var(--line); background:#fff; padding:5px 9px; border-radius:6px; cursor:pointer; font-size:13px; }
+  button:hover { border-color:#bdb9ad; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  select { padding:4px 6px; border:1px solid var(--line); border-radius:6px; }
+  #graph { position:absolute; inset:0; background:#fbfaf7; }
+  .center { position:relative; min-height:0; overflow:hidden; }
+  #status { position:absolute; left:12px; bottom:10px; background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:6px; padding:5px 9px; font-size:12.5px; color:var(--muted); }
+  #empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); text-align:center; padding:40px; pointer-events:none; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; color:#fff; }
+  table.attrs { width:100%; border-collapse:collapse; font-size:13px; margin-top:6px; }
+  table.attrs td { border-top:1px solid #efede7; padding:4px 4px; vertical-align:top; word-break:break-word; }
+  table.attrs td:first-child { color:var(--muted); width:38%; }
+  .ev { border-left:3px solid #c9c4f2; padding:4px 8px; margin:8px 0; background:#faf9ff; font-size:13px; }
+  .ev .q { font-family: Georgia, "Times New Roman", serif; }
+  .ev .m { color:var(--muted); font-size:11.5px; margin-top:3px; }
+  a { color:#185fa5; word-break:break-all; }
+  .nbr { font-size:13px; margin:2px 0; }
+  .nbr a { cursor:pointer; text-decoration:none; }
+  .hint { color:var(--muted); font-size:12.5px; }
+  .scroll { max-height:220px; overflow:auto; border:1px solid #efede7; border-radius:6px; padding:4px 6px; }
+  .preset { margin:0 4px 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ereignis KG</h1>
+  <span class="meta" id="meta">učitavanje podataka…</span>
+</header>
+<main>
+  <aside class="left">
+    <h2>Pretraga</h2>
+    <input id="q" type="search" placeholder="npr. Ereignis, φύσις, Stambaugh, GA 65" autocomplete="off">
+    <ul id="results"></ul>
+    <h2>Brzi primeri</h2>
+    <div id="presets"></div>
+    <h2>Prikaz podgrafa</h2>
+    <div class="row">
+      <label>Način
+        <select id="mode">
+          <option value="ego">okolina čvora</option>
+          <option value="tr">prevodi pojma / izraza</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Dubina <select id="depth"><option>1</option><option selected>2</option><option>3</option></select></label>
+      <label>Najviše čvorova <select id="maxn"><option>40</option><option>80</option><option selected>120</option><option>200</option><option>350</option></select></label>
+    </div>
+    <div class="row">
+      <button class="primary" id="redraw">Prikaži</button>
+      <button id="clear">Očisti</button>
+      <button id="fit">Uklopi</button>
+    </div>
+    <h2>Tipovi entiteta</h2>
+    <div id="typeFilters"></div>
+    <h2>Tipovi veza</h2>
+    <div class="row"><button id="allPreds">sve</button><button id="nonePreds">nijedna</button></div>
+    <div id="predFilters" class="scroll"></div>
+  </aside>
+  <section class="center">
+    <div id="graph"></div>
+    <div id="empty">Potraži pojam, izraz, osobu ili publikaciju levo,<br>ili izaberi brzi primer.<br><br>Klik na čvor ili vezu = detalji · dupli klik na čvor = proširi</div>
+    <div id="status"></div>
+  </section>
+  <aside class="right" id="details">
+    <h2>Detalji</h2>
+    <p class="hint">Izaberi čvor ili vezu u grafu.</p>
+  </aside>
+</main>
+<script id="kgdata" type="application/octet-stream">/*__DATA__*/</script>
+<script>
+"use strict";
+const COLORS = {
+  Concept:"#d85a30", Term:"#1d9e75", TermRendering:"#7f77dd", Person:"#d4537e", GAVolume:"#185fa5",
+  Translation:"#378add", Publication:"#5f8fbf", ResearchWork:"#639922", Paper:"#97c459", Lexicon:"#3b6d11",
+  LexiconEntry:"#ba7517", Work:"#0c447c", WorkTranslation:"#85b7eb", WebPage:"#9e9c94", PageCorrespondence:"#c9c6bd"
+};
+const TYPE_SR = {
+  Concept:"Filozofski pojam", Term:"Jezički izraz", TermRendering:"Prevodno rešenje", Person:"Osoba",
+  GAVolume:"Tom GA", Translation:"Prevod (publikacija)", Publication:"Publikacija", ResearchWork:"Istraživački rad",
+  Paper:"Članak", Lexicon:"Leksikon", LexiconEntry:"Leksikonska odrednica", Work:"Originalno delo",
+  WorkTranslation:"Prevod dela", WebPage:"Veb stranica", PageCorrespondence:"Paralelno mesto"
+};
+const SHAPES = { Concept:"diamond", Term:"box", TermRendering:"triangle", Person:"star", WebPage:"square",
+  PageCorrespondence:"square", GAVolume:"hexagon", Translation:"hexagon", Publication:"hexagon",
+  ResearchWork:"hexagon", Paper:"hexagon", Lexicon:"hexagon", Work:"dot", WorkTranslation:"dot", LexiconEntry:"dot" };
+const DEFAULT_HIDDEN_TYPES = new Set(["WebPage", "PageCorrespondence"]);
+const DEFAULT_HIDDEN_PREDS = new Set(["renderedAs", "correspondsTo"]);   // prečice; pun put ide preko prevodnog rešenja
+const HUB = 60;   // čvor sa više veza ne širi podgraf na dubini > 1 (proširuje se duplim klikom)
+const PRESETS = ["Ereignis", "Seyn", "Dasein", "ἀλήθεια", "Martin Heidegger", "Being and Time (M&R)", "Beiträge zur Philosophie (Vom Ereignis)"];
+
+let D, N, E, OUT, IN, TYPES, PREDS, net, nodesDS, edgesDS, shown = new Set();
+const $ = id => document.getElementById(id);
+const norm = s => (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+async function loadData() {
+  const b64 = $("kgdata").textContent.trim();
+  const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(stream).text());
+}
+
+function init() {
+  TYPES = D.types; PREDS = D.preds;
+  N = D.nodes.map((n, i) => ({ i, uri:n[0], type:TYPES[n[1]], label:n[2], attrs:n[3], src:n[4], key:norm(n[2]) }));
+  E = D.edges.map((e, i) => ({ i, s:e[0], t:e[1], p:e[2], ev:e[3], n:e[4], agg:e[5] }));
+  OUT = N.map(() => []); IN = N.map(() => []);
+  for (const e of E) { OUT[e.s].push(e.i); IN[e.t].push(e.i); }
+  $("meta").textContent = `${D.meta.nodes.toLocaleString()} čvorova · ${D.meta.edges.toLocaleString()} veza · ${D.meta.kg_triples.toLocaleString()} RDF trojki`;
+  buildFilters(); buildPresets();
+  nodesDS = new vis.DataSet(); edgesDS = new vis.DataSet();
+  net = new vis.Network($("graph"), { nodes:nodesDS, edges:edgesDS }, {
+    nodes: { font:{ size:13, face:"system-ui" }, borderWidth:1, size:14 },
+    edges: { arrows:{ to:{ enabled:true, scaleFactor:.55 } }, font:{ size:10, align:"middle", color:"#55534c", strokeWidth:3 },
+             color:{ color:"#b4b2a9", highlight:"#3c3489" }, smooth:{ type:"dynamic" }, width:1 },
+    physics:{ barnesHut:{ gravitationalConstant:-9000, springLength:150, springConstant:.03 }, stabilization:{ iterations:180 } },
+    interaction:{ hover:true, tooltipDelay:150, navigationButtons:false }
+  });
+  net.on("click", p => { if (p.nodes.length) showNode(+p.nodes[0]); else if (p.edges.length) showEdge(+p.edges[0]); });
+  net.on("doubleClick", p => { if (p.nodes.length) expand(+p.nodes[0]); });
+  net.on("stabilizationIterationsDone", () => { net.setOptions({ physics:{ enabled:false } }); net.fit(); });
+  $("q").addEventListener("input", debounce(search, 150));
+  $("redraw").onclick = () => { if (current != null) draw(current); };
+  $("clear").onclick = clearGraph;
+  $("fit").onclick = () => net.fit({ animation:true });
+  $("allPreds").onclick = () => { document.querySelectorAll(".pf").forEach(c => c.checked = true); };
+  $("nonePreds").onclick = () => { document.querySelectorAll(".pf").forEach(c => c.checked = false); };
+}
+
+function buildFilters() {
+  const tc = {}; N.forEach(n => tc[n.type] = (tc[n.type] || 0) + 1);
+  $("typeFilters").innerHTML = TYPES.map(t => `<label class="chk"><input type="checkbox" class="tf" value="${t}" ${DEFAULT_HIDDEN_TYPES.has(t) ? "" : "checked"}>
+    <span class="dot" style="background:${COLORS[t] || "#888"}"></span>${TYPE_SR[t] || t}<span class="n">${tc[t] || 0}</span></label>`).join("");
+  const pc = {}; E.forEach(e => pc[e.p] = (pc[e.p] || 0) + 1);
+  $("predFilters").innerHTML = PREDS.map((p, i) => `<label class="chk"><input type="checkbox" class="pf" value="${i}" ${DEFAULT_HIDDEN_PREDS.has(p[0]) ? "" : "checked"}>
+    ${esc(p[1])}<span class="n">${pc[i] || 0}</span></label>`).join("");
+}
+const allowedTypes = () => new Set([...document.querySelectorAll(".tf:checked")].map(c => c.value));
+const allowedPreds = () => new Set([...document.querySelectorAll(".pf:checked")].map(c => +c.value));
+
+function buildPresets() {
+  $("presets").innerHTML = PRESETS.map(p => {
+    const n = findExact(p);
+    return `<button class="preset" ${n == null ? "disabled title='nije u ovom grafu'" : ""} data-i="${n}">${esc(p)}</button>`;
+  }).join("");
+  document.querySelectorAll(".preset").forEach(b => b.onclick = () => { if (b.dataset.i !== "null") focusNode(+b.dataset.i); });
+}
+function findExact(label) {   // pojam ima prednost nad izrazom istog oblika
+  const k = norm(label), hits = N.filter(n => n.key === k);
+  const order = ["Concept", "Person", "GAVolume", "Translation", "Publication", "Term"];
+  const rank = t => { const r = order.indexOf(t); return r < 0 ? 99 : r; };
+  hits.sort((a, b) => rank(a.type) - rank(b.type));
+  return hits.length ? hits[0].i : null;
+}
+
+function search() {
+  const q = norm($("q").value.trim());
+  if (q.length < 2) { $("results").innerHTML = ""; return; }
+  const res = [];
+  for (const n of N) {
+    const pos = n.key.indexOf(q);
+    if (pos >= 0) res.push([pos === 0 ? 0 : 1, n.key.length, n]);
+    if (res.length > 4000) break;
+  }
+  res.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  $("results").innerHTML = res.slice(0, 40).map(([, , n]) =>
+    `<li data-i="${n.i}"><span class="dot" style="background:${COLORS[n.type]}"></span>${esc(n.label)}<span class="tlabel">${TYPE_SR[n.type] || n.type}</span></li>`).join("")
+    || `<li class="hint">nema rezultata</li>`;
+  document.querySelectorAll("#results li[data-i]").forEach(li => li.onclick = () => focusNode(+li.dataset.i));
+}
+
+let current = null, manyEdges = false;
+function focusNode(i) {
+  current = i;
+  const t = N[i].type;
+  if ((t === "Concept" || t === "Term") && $("mode").value === "ego" && OUT[i].length + IN[i].length > 60) $("mode").value = "tr";
+  draw(i); showNode(i);
+}
+
+/* ---------- podgrafovi ---------- */
+function neighbors(i, types, preds) {
+  // susedi grupisani po vezi, pa naizmenično biramo po jednog iz svake grupe (raznovrsnost umesto 500 stranica)
+  const groups = new Map();
+  for (const ei of OUT[i].concat(IN[i])) {
+    const e = E[ei]; if (!preds.has(e.p)) continue;
+    const j = e.s === i ? e.t : e.s; if (!types.has(N[j].type)) continue;
+    if (!groups.has(e.p)) groups.set(e.p, []);
+    groups.get(e.p).push([j, ei]);
+  }
+  const out = [], lists = [...groups.values()];
+  for (let k = 0; lists.some(l => k < l.length); k++) for (const l of lists) if (k < l.length) out.push(l[k]);
+  return out;
+}
+
+function egoGraph(root, depth, maxn) {
+  const types = allowedTypes(), preds = allowedPreds();
+  types.add(N[root].type);
+  const nodes = new Set([root]), edges = new Set(); let frontier = [root], hidden = 0, hubs = 0;
+  for (let d = 0; d < depth && frontier.length; d++) {
+    const next = [];
+    for (const i of frontier) {
+      // čvorište (npr. Martin Heidegger, 200+ veza) se prikazuje, ali se kroz njega ne širi dalje
+      const nb = neighbors(i, types, preds);           // samo veze dozvoljene filterima
+      if (d > 0 && nb.length > HUB) { hubs++; continue; }
+      for (const [j, ei] of nb) {
+        if (!nodes.has(j)) { if (nodes.size >= maxn) { hidden++; continue; } nodes.add(j); next.push(j); }
+        edges.add(ei);
+      }
+    }
+    frontier = next;
+  }
+  for (const i of nodes) for (const ei of OUT[i]) if (nodes.has(E[ei].t) && preds.has(E[ei].p)) edges.add(ei);
+  return { nodes, edges, hidden, hubs };
+}
+
+function predIndex(name) { return PREDS.findIndex(p => p[0] === name); }
+function translationGraph(root, maxn) {
+  // pojam -> njegovi izrazi -> prevodna rešenja -> ciljni izrazi, publikacije, prevodioci (+ razlikovanja/izvođenja)
+  const P = n => predIndex(n), labelP = new Set([P("prefLabel"), P("altLabel"), P("hiddenLabel")]);
+  const nodes = new Set([root]), edges = new Set();
+  let sourceTerms = [];
+  if (N[root].type === "Concept") {
+    for (const ei of OUT[root]) if (labelP.has(E[ei].p)) { nodes.add(E[ei].t); edges.add(ei); if (E[ei].p !== P("altLabel")) sourceTerms.push(E[ei].t); }
+  } else if (N[root].type === "Term") {
+    sourceTerms.push(root);
+    for (const ei of IN[root]) if (labelP.has(E[ei].p)) { nodes.add(E[ei].s); edges.add(ei); }
+  }
+  let hidden = 0;
+  const add = (j, ei) => { if (!nodes.has(j)) { if (nodes.size >= maxn) { hidden++; return false; } nodes.add(j); } edges.add(ei); return true; };
+  const rel = new Set([P("distinguishedFrom"), P("derivedFrom"), P("variantOf")]);
+  for (const t of sourceTerms) {
+    for (const ei of IN[t]) {
+      const e = E[ei];
+      if (e.p === P("sourceTerm")) {
+        if (!add(e.s, ei)) continue;
+        for (const ej of OUT[e.s]) if ([P("targetTerm"), P("inPublication"), P("byTranslator")].includes(E[ej].p)) add(E[ej].t, ej);
+      }
+    }
+    for (const ei of OUT[t].concat(IN[t])) if (rel.has(E[ei].p)) add(E[ei].s === t ? E[ei].t : E[ei].s, ei);
+  }
+  return { nodes, edges, hidden };
+}
+
+function draw(root) {
+  const maxn = +$("maxn").value;
+  let g = $("mode").value === "tr" && ["Concept", "Term"].includes(N[root].type) ? translationGraph(root, maxn) : null;
+  if (!g || g.nodes.size <= 2) g = egoGraph(root, +$("depth").value, maxn);   // nema prevoda -> okolina
+  nodesDS.clear(); edgesDS.clear(); shown = new Set();
+  manyEdges = g.edges.size > 70;       // gust podgraf: nazivi veza samo na prelaz mišem
+  addToCanvas(g, root);
+  $("empty").style.display = "none";
+  net.setOptions({ physics:{ enabled:true } });
+  net.stabilize(200);
+  net.fit();
+  setStatus(g);
+}
+function addToCanvas(g, root) {
+  const newNodes = [], newEdges = [];
+  for (const i of g.nodes) if (!shown.has(i)) { shown.add(i); newNodes.push(visNode(i, i === root)); }
+  for (const ei of g.edges) if (!edgesDS.get(ei)) newEdges.push(visEdge(ei));
+  nodesDS.add(newNodes); edgesDS.add(newEdges);
+}
+function visNode(i, isRoot) {
+  const n = N[i], c = COLORS[n.type] || "#888";
+  const deg = OUT[i].length + IN[i].length;
+  const label = n.type === "Term" ? `${n.label} @${(n.attrs["oblik"] || "").split("@").pop()}` : n.label;
+  return { id:i, label:trunc(label, 38), title:`${TYPE_SR[n.type] || n.type}: ${n.label}\nveza: ${deg}`,
+    shape:SHAPES[n.type] || "dot", size: isRoot ? 24 : (n.type === "Concept" ? 18 : 13),
+    color:{ background: n.type === "Term" ? "#e1f5ee" : c, border:c, highlight:{ background:c, border:"#26215c" } },
+    font:{ color: n.type === "Term" ? "#085041" : "#26251f", size: isRoot ? 15 : 12.5, bold: isRoot },
+    borderWidth: isRoot ? 3 : 1 };
+}
+function visEdge(ei) {
+  const e = E[ei];
+  const lbl = PREDS[e.p][1] + (e.agg ? ` (${e.n})` : "");
+  return { id:ei, from:e.s, to:e.t, label: manyEdges ? undefined : lbl, title: lbl,
+    dashes: !!e.agg, color: e.agg ? { color:"#d3d1c7" } : undefined, width: e.agg ? Math.min(1 + e.n / 6, 5) : 1 };
+}
+function expand(i) {
+  const g = egoGraph(i, 1, shown.size + 40);
+  const before = shown.size; addToCanvas(g, null);
+  net.setOptions({ physics:{ enabled:true } });
+  $("status").textContent = `proširen čvor „${trunc(N[i].label, 30)}": +${shown.size - before} čvorova (ukupno ${shown.size})`;
+  showNode(i);
+}
+function clearGraph() { nodesDS.clear(); edgesDS.clear(); shown = new Set(); current = null; $("empty").style.display = "flex"; $("status").textContent = ""; }
+function setStatus(g) {
+  $("status").textContent = `prikazano ${g.nodes.size} čvorova i ${g.edges.size} veza`
+    + (g.hidden ? ` · ${g.hidden} suseda nije prikazano (povećaj limit ili proširi čvor duplim klikom)` : "")
+    + (g.hubs ? ` · ${g.hubs} čvorišta nije dalje šireno` : "");
+}
+
+/* ---------- detalji ---------- */
+function showNode(i) {
+  const n = N[i], c = COLORS[n.type];
+  const attrs = Object.entries(n.attrs).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
+  const isPage = n.type === "WebPage";
+  const srcs = isPage ? `<a href="${n.uri}" target="_blank" rel="noopener">${esc(n.uri)}</a>`
+    : (n.src.length ? n.src.map(u => `<div><a href="${u}" target="_blank" rel="noopener">${esc(u)}</a></div>`).join("") : `<span class="hint">—</span>`);
+  const groups = {};
+  for (const ei of OUT[i]) { const e = E[ei]; (groups["→ " + PREDS[e.p][1]] ||= []).push([e.t, ei]); }
+  for (const ei of IN[i]) { const e = E[ei]; (groups["← " + PREDS[e.p][1]] ||= []).push([e.s, ei]); }
+  const nb = Object.entries(groups).map(([k, arr]) => `<div class="nbr"><b>${esc(k)}</b> (${arr.length}): ` +
+    arr.slice(0, 12).map(([j]) => `<a data-j="${j}">${esc(trunc(N[j].label, 40))}</a>`).join(", ") + (arr.length > 12 ? " …" : "") + `</div>`).join("");
+  $("details").innerHTML = `<h2>Čvor</h2>
+    <span class="badge" style="background:${c}">${TYPE_SR[n.type] || n.type}</span>
+    <h3 style="margin:8px 0 2px;font-size:17px">${esc(n.label)}</h3>
+    <div class="hint" style="word-break:break-all">${esc(n.uri)}</div>
+    <div class="row" style="margin-top:8px"><button id="bCenter">Centriraj podgraf ovde</button><button id="bExp">Proširi</button>
+      ${["Concept", "Term"].includes(n.type) ? `<button id="bTr">Prevodi</button>` : ""}</div>
+    <h2>Atributi</h2>${attrs ? `<table class="attrs">${attrs}</table>` : `<span class="hint">—</span>`}
+    <h2>${isPage ? "Originalna stranica" : "Izvori (stranice)"}</h2>${srcs}
+    <h2>Veze (${OUT[i].length + IN[i].length})</h2>${nb || `<span class="hint">—</span>`}
+    <p class="hint">Klik na vezu u grafu prikazuje doslovni citat iz izvornog dokumenta.</p>`;
+  $("bCenter").onclick = () => { $("mode").value = "ego"; focusNode(i); };
+  $("bExp").onclick = () => expand(i);
+  if ($("bTr")) $("bTr").onclick = () => { $("mode").value = "tr"; current = i; draw(i); };
+  document.querySelectorAll(".nbr a[data-j]").forEach(a => a.onclick = () => focusNode(+a.dataset.j));
+}
+function showEdge(ei) {
+  const e = E[ei];
+  const ev = e.agg
+    ? `<p class="hint">Izvedena veza samo za pregled (nije u RDF grafu): publikacija ima ${e.n} stranica koje razmatraju ovaj pojam. Za dokaze otvori te stranice.</p>`
+    : (e.ev.length ? e.ev.map(([u, t, m, v]) => `<div class="ev"><div class="q">„${esc(t)}"</div>
+        <div class="m"><a href="${u}" target="_blank" rel="noopener">${esc(u)}</a><br>metod: ${esc(m)} · provera: ${esc(v)}</div></div>`).join("")
+        + (e.n > e.ev.length ? `<p class="hint">Ukupno dokaza: ${e.n} (prikazano ${e.ev.length}; svi su u ereignis_provenance.ttl).</p>` : "")
+      : `<p class="hint">Veza je izvedena iz URL-a/metapodataka.</p>`);
+  $("details").innerHTML = `<h2>Veza</h2>
+    <div style="font-size:15px;margin:6px 0"><a data-j="${e.s}">${esc(N[e.s].label)}</a>
+      <span style="color:var(--accent)"> —${esc(PREDS[e.p][1])}→ </span><a data-j="${e.t}">${esc(N[e.t].label)}</a></div>
+    <div class="hint">predikat: ${esc(PREDS[e.p][0])}</div>
+    <h2>Dokaz iz izvora</h2>${ev}`;
+  document.querySelectorAll("#details a[data-j]").forEach(a => { a.style.cursor = "pointer"; a.onclick = () => showNode(+a.dataset.j); });
+}
+
+/* ---------- pomoćne ---------- */
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
+function trunc(s, n) { return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+function debounce(f, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; }
+
+function fromHash() {   // npr. ereignis_kg.html#q=Ereignis&mode=tr  – link do određenog podgrafa
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("mode")) $("mode").value = h.get("mode");
+  if (h.get("q")) { const i = findExact(h.get("q")); if (i != null) focusNode(i); }
+}
+loadData().then(d => { D = d; init(); fromHash(); }).catch(err => {
+  $("meta").textContent = "Greška pri učitavanju podataka: " + err;
+});
+</script>
+</body>
+</html>

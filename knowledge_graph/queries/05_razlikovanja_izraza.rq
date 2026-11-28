@@ -1,0 +1,11 @@
+# Parovi izraza za koje izvor eksplicitno kaže da ih treba razlikovati (npr. Sinn / Bedeutung)
+PREFIX ek:     <https://beyng.com/kg/ontology#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT ?a ?b ?stranica
+WHERE {
+  ?ta ek:distinguishedFrom ?tb .
+  ?ta skosxl:literalForm ?a . ?tb skosxl:literalForm ?b .
+  OPTIONAL { ?stranica ek:mentionsTerm ?ta , ?tb }
+}
+LIMIT 50

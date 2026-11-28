@@ -1,0 +1,14 @@
+# Dijagnostika: prevodna rešenja u jednoj publikaciji (ovde Contributions (of the Event))
+# Promeni naslov u FILTER-u za drugu knjigu.
+PREFIX ek:     <https://beyng.com/kg/ontology#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?naslov ?izvor ?prevod
+WHERE {
+  ?pub rdfs:label ?naslov . FILTER(CONTAINS(LCASE(STR(?naslov)), "contributions to philosophy"))
+  ?r ek:inPublication ?pub ; ek:sourceTerm ?s ; ek:targetTerm ?t .
+  ?s skosxl:literalForm ?izvor . ?t skosxl:literalForm ?prevod .
+}
+ORDER BY ?naslov ?izvor
+LIMIT 200

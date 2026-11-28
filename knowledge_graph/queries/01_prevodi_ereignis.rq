@@ -1,0 +1,21 @@
+# Svi zabeleženi prevodi pojma "Ereignis", uključujući gramatičke oblike spojene u isti pojam
+# (das Ereignis, Ereignisses ... su skosxl:hiddenLabel). "Er-eignis" je namerno poseban pojam.
+PREFIX ek:     <https://beyng.com/kg/ontology#>
+PREFIX skos:   <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?izvor ?prevod ?publikacija (GROUP_CONCAT(DISTINCT ?prevodilac; separator=", ") AS ?prevodioci)
+WHERE {
+  ?c skos:prefLabel "Ereignis"@de .
+  ?c skosxl:prefLabel|skosxl:hiddenLabel ?src .
+  ?src skosxl:literalForm ?izvor .
+  ?r a ek:TermRendering ; ek:sourceTerm ?src ; ek:targetTerm ?tgt .
+  ?tgt skosxl:literalForm ?prevod .
+  OPTIONAL { ?r ek:inPublication ?pub . ?pub rdfs:label ?pub0 }
+  OPTIONAL { ?r ek:byTranslator ?t . ?t rdfs:label ?prev0 }
+  BIND(COALESCE(?pub0, "(bez publikacije)") AS ?publikacija)
+  BIND(COALESCE(?prev0, "") AS ?prevodilac)
+}
+GROUP BY ?izvor ?prevod ?publikacija
+ORDER BY ?prevod

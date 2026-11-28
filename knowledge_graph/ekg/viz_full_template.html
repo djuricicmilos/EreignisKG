@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Ereignis KG – ceo graf</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/*__LIB__*/</script>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#26251f; background:#fbfaf7; }
+  header { display:flex; align-items:center; gap:14px; padding:8px 14px; border-bottom:1px solid #e2dfd6; background:#fff; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  .meta { color:#6b6960; font-size:12.5px; }
+  input[type=search] { padding:6px 9px; border:1px solid #e2dfd6; border-radius:6px; width:260px; font-size:14px; }
+  button { border:1px solid #e2dfd6; background:#fff; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:13px; }
+  button.primary { background:#3c3489; color:#fff; border-color:#3c3489; }
+  main { display:grid; grid-template-columns: 240px 1fr 320px; height:calc(100vh - 50px); }
+  aside { background:#fff; overflow:auto; padding:10px 12px; }
+  aside.left { border-right:1px solid #e2dfd6; } aside.right { border-left:1px solid #e2dfd6; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:#6b6960; margin:12px 0 6px; font-weight:600; }
+  h2:first-child { margin-top:0; }
+  .chk { display:flex; align-items:center; gap:6px; font-size:13px; margin:3px 0; cursor:pointer; }
+  .chk .n { margin-left:auto; color:#6b6960; font-size:11.5px; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; flex:none; }
+  #progress { position:absolute; left:10px; bottom:10px; background:rgba(255,255,255,.92); border:1px solid #e2dfd6; border-radius:6px; padding:4px 9px; font-size:12.5px; color:#6b6960; z-index:5; }
+  .hint { color:#6b6960; font-size:12.5px; }
+  .nbr { font-size:13px; margin:3px 0; cursor:pointer; color:#185fa5; }
+  a { color:#185fa5; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; color:#fff; }
+  #schema td { padding:2px 4px; font-size:12.5px; border-top:1px solid #efede7; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ereignis KG – ceo graf</h1>
+  <input id="q" type="search" placeholder="pronađi čvor (Enter)" list="none">
+  <button id="layout" class="primary">Pauziraj raspoređivanje</button>
+  <button id="reset">Ceo prikaz</button>
+  <span class="meta" id="meta"></span>
+</header>
+<main>
+  <aside class="left">
+    <h2>Tipovi entiteta</h2>
+    <div id="types"></div>
+    <button id="relayout" style="margin-top:6px">Rasporedi samo izabrane tipove</button>
+    <h2>Prikaz</h2>
+    <label class="chk"><input type="checkbox" id="showEdges" checked> prikaži veze</label>
+    <label class="chk"><input type="checkbox" id="labels" checked> nazivi većih čvorova</label>
+    <p class="hint">Veličina čvora = broj veza. Točkić = zum, prevlačenje = pomeranje. Prelaz mišem ističe susede; klik prikazuje detalje.</p>
+    <h2>Struktura grafa</h2>
+    <div class="hint">Najčešće veze između tipova:</div>
+    <table id="schema"></table>
+  </aside>
+  <section style="position:relative;overflow:hidden"><div id="sigma" style="position:absolute;inset:0"></div><div id="progress">raspoređivanje…</div></section>
+  <aside class="right" id="details">
+    <h2>Detalji</h2>
+    <p class="hint">Klikni na čvor. Iz detalja možeš otvoriti njegov podgraf u detaljnom prikazu (ereignis_kg.html) sa atributima i citatima iz izvora.</p>
+  </aside>
+</main>
+<script id="kgdata" type="application/octet-stream">/*__DATA__*/</script>
+<script>
+"use strict";
+const { Graph, Sigma, forceAtlas2, FA2Layout } = KGLib;
+const COLORS = { Concept:"#d85a30", Term:"#1d9e75", TermRendering:"#7f77dd", Person:"#d4537e", GAVolume:"#185fa5",
+  Translation:"#378add", Publication:"#5f8fbf", ResearchWork:"#639922", Paper:"#97c459", Lexicon:"#3b6d11",
+  LexiconEntry:"#ba7517", Work:"#0c447c", WorkTranslation:"#85b7eb", WebPage:"#b4b2a9", PageCorrespondence:"#d3d1c7" };
+const TYPE_SR = { Concept:"Filozofski pojam", Term:"Jezički izraz", TermRendering:"Prevodno rešenje", Person:"Osoba",
+  GAVolume:"Tom GA", Translation:"Prevod (publikacija)", Publication:"Publikacija", ResearchWork:"Istraživački rad",
+  Paper:"Članak", Lexicon:"Leksikon", LexiconEntry:"Leksikonska odrednica", Work:"Originalno delo",
+  WorkTranslation:"Prevod dela", WebPage:"Veb stranica", PageCorrespondence:"Paralelno mesto" };
+const $ = id => document.getElementById(id);
+const norm = s => (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+let D, graph, renderer, hidden = new Set(), hovered = null, neighborsOfHovered = new Set(), selected = null;
+let running = true, layout = null, t0 = 0;
+const MAX_SECONDS = 150;   // raspoređivanje se samo zaustavlja; može se nastaviti dugmetom
+
+async function loadData() {
+  const bytes = Uint8Array.from(atob($("kgdata").textContent.trim()), c => c.charCodeAt(0));
+  const s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(s).text());
+}
+
+function build(keepTypes) {
+  // keepTypes: ako je zadat, graf (i raspored) sadrži samo te tipove entiteta
+  if (layout) { layout.kill(); layout = null; }
+  graph = new Graph({ type:"directed", multi:true });
+  D.nodes.forEach((n, i) => {
+    const t = D.types[n[1]];
+    if (keepTypes && !keepTypes.has(t)) return;
+    const a = Math.random() * 2 * Math.PI, r = Math.sqrt(Math.random()) * 1000;
+    graph.addNode(i, { label:n[0], t, x:Math.cos(a) * r, y:Math.sin(a) * r, color:COLORS[t] || "#888", key:norm(n[0]) });
+  });
+  D.edges.forEach(([s, t, p]) => { if (graph.hasNode(s) && graph.hasNode(t)) graph.addEdge(s, t, { p, color:"rgba(120,118,110,.22)", size:.5 }); });
+  graph.forEachNode(k => graph.setNodeAttribute(k, "size", 1 + Math.log2(1 + graph.degree(k)) * 0.9));
+  smooth(8);
+  $("meta").textContent = `${graph.order.toLocaleString()} čvorova · ${graph.size.toLocaleString()} veza` +
+    (keepTypes ? " (izabrani tipovi)" : " (ceo ereignis_kg.ttl)");
+}
+function smooth(passes) {
+  // brza početna raspodela: svaki čvor se pomera ka proseku suseda (O(veza) po prolazu),
+  // pa ForceAtlas2 kreće od rasporeda u kom su povezani čvorovi već blizu
+  for (let p = 0; p < passes; p++) {
+    const nx = new Map();
+    graph.forEachNode((k, a) => {
+      let sx = 0, sy = 0, c = 0;
+      graph.forEachNeighbor(k, (j, b) => { sx += b.x; sy += b.y; c++; });
+      nx.set(k, c ? [a.x * .3 + .7 * sx / c + (Math.random() - .5) * 20, a.y * .3 + .7 * sy / c + (Math.random() - .5) * 20] : [a.x, a.y]);
+    });
+    nx.forEach(([x, y], k) => { graph.setNodeAttribute(k, "x", x); graph.setNodeAttribute(k, "y", y); });
+  }
+}
+
+function filters() {
+  const cnt = {}; graph.forEachNode((k, a) => cnt[a.t] = (cnt[a.t] || 0) + 1);
+  $("types").innerHTML = D.types.map(t => `<label class="chk"><input type="checkbox" class="tf" value="${t}" checked>
+    <span class="dot" style="background:${COLORS[t]}"></span>${TYPE_SR[t] || t}<span class="n">${(cnt[t] || 0).toLocaleString()}</span></label>`).join("");
+  document.querySelectorAll(".tf").forEach(c => c.onchange = () => {
+    hidden = new Set([...document.querySelectorAll(".tf:not(:checked)")].map(x => x.value)); renderer.refresh();
+  });
+  // shema: tip -[veza]-> tip sa brojem pojavljivanja
+  const sc = {};
+  graph.forEachEdge((e, a, s, t, sa, ta) => { const k = `${TYPE_SR[sa.t] || sa.t} —${D.preds[a.p][1]}→ ${TYPE_SR[ta.t] || ta.t}`; sc[k] = (sc[k] || 0) + 1; });
+  $("schema").innerHTML = Object.entries(sc).sort((a, b) => b[1] - a[1]).slice(0, 25)
+    .map(([k, v]) => `<tr><td>${esc(k)}</td><td style="text-align:right">${v.toLocaleString()}</td></tr>`).join("");
+}
+
+function render() {
+  renderer = new Sigma(graph, $("sigma"), {
+    renderEdgeLabels:false, labelRenderedSizeThreshold:9, labelDensity:.6, labelFont:"system-ui",
+    defaultEdgeType:"line", zIndex:true,
+    nodeReducer: (k, a) => {
+      const r = { ...a };
+      if (hidden.has(a.t)) { r.hidden = true; return r; }
+      if (!$("labels").checked && k !== hovered && k !== selected) r.label = "";
+      if (hovered != null && k !== hovered && !neighborsOfHovered.has(k)) { r.color = "#e6e4de"; r.label = ""; r.zIndex = 0; }
+      if (k === selected || k === hovered) { r.highlighted = true; r.zIndex = 2; }
+      return r;
+    },
+    edgeReducer: (e, a) => {
+      const r = { ...a };
+      if (!$("showEdges").checked) { r.hidden = true; return r; }
+      const [s, t] = graph.extremities(e);
+      if (hidden.has(graph.getNodeAttribute(s, "t")) || hidden.has(graph.getNodeAttribute(t, "t"))) { r.hidden = true; return r; }
+      if (hovered != null) {
+        if (s === hovered || t === hovered) { r.color = "rgba(60,52,137,.7)"; r.size = 1.2; } else r.hidden = true;
+      }
+      return r;
+    }
+  });
+  renderer.on("enterNode", ({ node }) => { hovered = node; neighborsOfHovered = new Set(graph.neighbors(node)); renderer.refresh(); });
+  renderer.on("leaveNode", () => { hovered = null; neighborsOfHovered = new Set(); renderer.refresh(); });
+  renderer.on("clickNode", ({ node }) => select(node));
+  renderer.on("clickStage", () => { selected = null; renderer.refresh(); });
+  $("showEdges").onchange = $("labels").onchange = () => renderer.refresh();
+}
+
+function layoutLoop() {
+  // ForceAtlas2 u Web Worker-u: pregledač ostaje responzivan, a raspored se vidi kako nastaje
+  const settings = { ...forceAtlas2.inferSettings(graph), barnesHutOptimize:true, barnesHutTheta:.8,
+                     gravity:.05, scalingRatio:2, slowDown:1 };
+  if (!layout) layout = new FA2Layout(graph, { settings });
+  layout.start(); running = true; t0 = performance.now();
+  $("layout").textContent = "Pauziraj raspoređivanje";
+  const tick = () => {
+    if (!running) return;
+    const sec = (performance.now() - t0) / 1000;
+    $("progress").textContent = `raspoređivanje ForceAtlas2: ${sec.toFixed(0)} / ${MAX_SECONDS} s (možeš odmah da istražuješ)`;
+    if (sec >= MAX_SECONDS) { stopLayout(); $("progress").textContent = "raspored završen (Nastavi = još preciznije)"; return; }
+    setTimeout(tick, 500);
+  };
+  tick();
+}
+function stopLayout() { if (layout) layout.stop(); running = false; $("layout").textContent = "Nastavi raspoređivanje"; }
+
+function select(k) {
+  selected = k; renderer.refresh();
+  const a = graph.getNodeAttributes(k);
+  const byPred = {};
+  graph.forEachOutEdge(k, (e, ea, s, t) => (byPred["→ " + D.preds[ea.p][1]] ||= []).push(t));
+  graph.forEachInEdge(k, (e, ea, s) => (byPred["← " + D.preds[ea.p][1]] ||= []).push(s));
+  const nb = Object.entries(byPred).map(([p, arr]) => `<div><b>${esc(p)}</b> (${arr.length}): ` +
+    arr.slice(0, 10).map(j => `<span class="nbr" data-k="${j}">${esc(graph.getNodeAttribute(j, "label"))}</span>`).join(", ") +
+    (arr.length > 10 ? " …" : "") + `</div>`).join("");
+  const detailLink = `ereignis_kg.html#q=${encodeURIComponent(a.label)}${a.t === "Concept" || a.t === "Term" ? "&mode=tr" : ""}`;
+  $("details").innerHTML = `<h2>Čvor</h2><span class="badge" style="background:${a.color}">${TYPE_SR[a.t] || a.t}</span>
+    <h3 style="margin:8px 0 4px;font-size:17px">${esc(a.label)}</h3>
+    <div class="hint">veza: ${graph.degree(k)}</div>
+    <p><a href="${detailLink}" target="_blank">Otvori podgraf u detaljnom prikazu ↗</a></p>
+    <h2>Veze</h2>${nb || '<span class="hint">—</span>'}`;
+  document.querySelectorAll(".nbr").forEach(el => el.onclick = () => focus(el.dataset.k));
+}
+function focus(k) {
+  const d = renderer.getNodeDisplayData(k);
+  if (d) renderer.getCamera().animate({ x:d.x, y:d.y, ratio:.08 }, { duration:600 });
+  select(k);
+}
+function search() {
+  const q = norm($("q").value.trim()); if (!q) return;
+  let best = null, bestScore = -1;
+  graph.forEachNode((k, a) => {
+    if (hidden.has(a.t)) return;
+    const s = a.key === q ? 3 : a.key.startsWith(q) ? 2 : a.key.includes(q) ? 1 : 0;
+    if (s && (s > bestScore || (s === bestScore && graph.degree(k) > graph.degree(best)))) { best = k; bestScore = s; }
+  });
+  if (best != null) focus(best); else $("details").innerHTML = `<h2>Detalji</h2><p class="hint">Nema čvora za „${esc($("q").value)}“.</p>`;
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
+
+loadData().then(d => {
+  D = d; build(); render(); filters(); layoutLoop();
+  $("layout").onclick = () => { if (running) { stopLayout(); $("progress").textContent = "raspoređivanje pauzirano"; } else layoutLoop(); };
+  $("reset").onclick = () => renderer.getCamera().animatedReset();
+  $("relayout").onclick = () => {
+    const keep = new Set([...document.querySelectorAll(".tf:checked")].map(x => x.value));
+    hidden = new Set(); selected = null; hovered = null;
+    renderer.kill(); build(keep.size === D.types.length ? null : keep); render(); layoutLoop();
+  };
+  $("q").addEventListener("keydown", e => { if (e.key === "Enter") search(); });
+}).catch(e => { $("meta").textContent = "Greška: " + e; });
+</script>
+</body>
+</html>

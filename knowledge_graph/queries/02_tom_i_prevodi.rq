@@ -1,0 +1,17 @@
+# Za svaki tom GA: prevedene publikacije, jezik i prevodioci
+PREFIX ek:      <https://beyng.com/kg/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?ga ?tom ?prevod ?jezik (GROUP_CONCAT(DISTINCT ?ime; separator=", ") AS ?prevodioci)
+WHERE {
+  ?vol a ek:GAVolume ; ek:gaNumber ?ga ; rdfs:label ?tom .
+  ?tr ek:translationOf ?vol ; rdfs:label ?prevod .
+  OPTIONAL { ?tr dcterms:language ?jezik0 }
+  OPTIONAL { ?tr ek:translatedBy ?p . ?p rdfs:label ?ime0 }
+  BIND(COALESCE(?jezik0, "") AS ?jezik)
+  BIND(COALESCE(?ime0, "") AS ?ime)
+}
+GROUP BY ?ga ?tom ?prevod ?jezik
+ORDER BY STRLEN(?ga) ?ga

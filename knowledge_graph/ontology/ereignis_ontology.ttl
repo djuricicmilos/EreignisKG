@@ -1,0 +1,186 @@
+@prefix ek:      <https://beyng.com/kg/ontology#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosxl:  <http://www.w3.org/2008/05/skos-xl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+
+# =====================================================================
+#  Ereignis KG – ontologija v0.2
+#  Izmene u odnosu na v0.1:
+#   (1) autorstvo nad delima (ek:Text), ne samo nad publikacijama
+#   (2) ek:WorkTranslation – prevod konkretnog dela/eseja, može biti u više publikacija
+#   (3) poreklo: ek:Assertion (rdf:Statement + prov:Entity) za SVAKU činjenicu
+#   (4) ek:LexiconEntry – odrednica leksikona/glosara
+#   (5) SKOS-XL usklađenost: veze među izrazima su podsvojstva skosxl:labelRelation,
+#       pojmovi pripadaju ek:HeideggerConcepts (skos:ConceptScheme)
+#   (6) ek:PageCorrespondence – paralelna mesta između izdanja
+# =====================================================================
+
+<https://beyng.com/kg/ontology> a owl:Ontology ;
+    rdfs:label "Ereignis KG ontology"@en , "Ereignis KG ontologija"@sr ;
+    owl:versionInfo "0.2.1" ;
+    rdfs:seeAlso <http://www.w3.org/2008/05/skos-xl> .
+
+ek:HeideggerConcepts a skos:ConceptScheme ;
+    skos:prefLabel "Hajdegerovi filozofski pojmovi (beyng.com)"@sr .
+
+# ---------------------------------------------------------------------
+#  Osobe
+# ---------------------------------------------------------------------
+ek:Person a owl:Class ; rdfs:subClassOf foaf:Person ;
+    rdfs:label "Osoba"@sr .
+
+# ---------------------------------------------------------------------
+#  Tekstovi (apstraktni nivo, FRBR "Work/Expression" pojednostavljeno)
+# ---------------------------------------------------------------------
+ek:Text a owl:Class ;
+    rdfs:label "Tekst"@sr ;
+    rdfs:comment "Zajednička nadklasa originalnog dela i njegovog prevoda."@sr .
+
+ek:Work a owl:Class ; rdfs:subClassOf ek:Text ;
+    rdfs:label "Originalno delo"@sr ;
+    rdfs:comment "Delo na izvornom jeziku: ceo tom (npr. 'Sein und Zeit') ili esej/predavanje (npr. 'Der Ursprung des Kunstwerkes')."@sr .
+
+ek:WorkTranslation a owl:Class ; rdfs:subClassOf ek:Text ;
+    owl:disjointWith ek:Work ;
+    rdfs:label "Prevod dela"@sr ;
+    rdfs:comment "Konkretan prevod jednog dela (npr. 'The Origin of the Work of Art', prev. A. Hofstadter). Isti prevod može biti u više publikacija."@sr .
+
+# ---------------------------------------------------------------------
+#  Publikacije (konkretne knjige / kolekcije na sajtu)
+# ---------------------------------------------------------------------
+ek:Publication a owl:Class ; rdfs:label "Publikacija"@sr .
+ek:GAVolume     a owl:Class ; rdfs:subClassOf ek:Publication ; rdfs:label "Tom Gesamtausgabe"@sr .
+ek:Translation  a owl:Class ; rdfs:subClassOf ek:Publication ; rdfs:label "Prevedena publikacija"@sr .
+ek:ResearchWork a owl:Class ; rdfs:subClassOf ek:Publication ; rdfs:label "Istraživački rad"@sr .
+ek:Paper        a owl:Class ; rdfs:subClassOf ek:ResearchWork ; rdfs:label "Naučni članak"@sr .
+ek:Lexicon      a owl:Class ; rdfs:subClassOf ek:ResearchWork ; rdfs:label "Leksikon / glosar"@sr .
+
+# ---------------------------------------------------------------------
+#  Izvori i poreklo
+# ---------------------------------------------------------------------
+ek:WebPage a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Veb stranica"@sr .
+
+ek:ExtractionRun a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "Pokretanje ekstrakcije"@sr .
+
+ek:Assertion a owl:Class ; rdfs:subClassOf rdf:Statement , prov:Entity ;
+    rdfs:label "Tvrdnja sa poreklom"@sr ;
+    rdfs:comment """Reifikovana činjenica. rdf:subject/rdf:predicate/rdf:object ukazuju na trojku,
+    prov:wasDerivedFrom na stranicu, ek:evidenceText na doslovni isečak, ek:verification na
+    rezultat provere dokaza, ek:extractionMethod na pravilo ili model koji je činjenicu izvukao.
+    Ista trojka može imati više tvrdnji (više izvora)."""@sr .
+
+# ---------------------------------------------------------------------
+#  Pojmovi, izrazi, prevodna rešenja, odrednice
+# ---------------------------------------------------------------------
+ek:Concept a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Filozofski pojam"@sr ;
+    rdfs:comment "Kreira se samo iz izraza na izvornom jeziku (de, grc, la). Različiti izvorni izrazi (Sein, Seyn) daju različite pojmove."@sr .
+
+ek:Term a owl:Class ; rdfs:subClassOf skosxl:Label ;
+    rdfs:label "Jezički izraz"@sr ;
+    rdfs:comment "Tačno jedan skosxl:literalForm sa jezičkom oznakom. Klasa je disjunktna sa skos:Concept (preko SKOS-XL)."@sr .
+
+ek:TermRendering a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Prevodno rešenje"@sr .
+
+ek:LexiconEntry a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Leksikonska odrednica"@sr ;
+    rdfs:comment "Odrednica u leksikonu/glosaru: ima naslovni izraz, izvorni izraz i opisuje pojam. Nije isto što i pojam – to je tumačenje jednog autora u jednom delu."@sr .
+
+ek:PageCorrespondence a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Paralelno mesto"@sr .
+
+# ---------------------------------------------------------------------
+#  Objektna svojstva
+# ---------------------------------------------------------------------
+ek:hasAuthor a owl:ObjectProperty ; rdfs:subPropertyOf dcterms:creator ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ek:Text ek:Publication ek:LexiconEntry ) ] ;
+    rdfs:range ek:Person ; rdfs:label "ima autora"@sr .
+ek:hasEditor a owl:ObjectProperty ; rdfs:subPropertyOf dcterms:contributor ;
+    rdfs:domain ek:Publication ; rdfs:range ek:Person ; rdfs:label "urednik"@sr .
+ek:translatedBy a owl:ObjectProperty ; rdfs:subPropertyOf dcterms:contributor ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ek:Publication ek:WorkTranslation ) ] ;
+    rdfs:range ek:Person ; rdfs:label "preveo/la"@sr .
+ek:translationOf a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ek:Translation ek:WorkTranslation ) ] ;
+    rdfs:range ek:Publication ; rdfs:label "preveden iz publikacije"@sr ;
+    rdfs:comment "Za ek:WorkTranslation: tom iz kog je tekst preveden kada originalno delo nije poznato po naslovu."@sr .
+ek:translationOfWork a owl:ObjectProperty ;
+    rdfs:domain ek:WorkTranslation ; rdfs:range ek:Work ; rdfs:label "prevod dela"@sr .
+ek:contains a owl:ObjectProperty ; rdfs:subPropertyOf dcterms:hasPart ;
+    rdfs:domain ek:Publication ; rdfs:range ek:Text ; rdfs:label "sadrži"@sr .
+ek:hasTranslationIn a owl:ObjectProperty ;
+    rdfs:domain ek:Work ; rdfs:range ek:Publication ; rdfs:label "preveden u publikaciji"@sr .
+ek:pageOf a owl:ObjectProperty ; rdfs:subPropertyOf dcterms:isPartOf ;
+    rdfs:domain ek:WebPage ; rdfs:range ek:Publication ; rdfs:label "stranica je iz"@sr .
+ek:presentsText a owl:ObjectProperty ;
+    rdfs:domain ek:WebPage ; rdfs:range ek:Text ; rdfs:label "prikazuje tekst"@sr .
+ek:cites a owl:ObjectProperty ; rdfs:subPropertyOf dcterms:references ;
+    rdfs:domain ek:WebPage ; rdfs:range ek:Publication ; rdfs:label "citira"@sr .
+ek:discussesConcept a owl:ObjectProperty ; rdfs:subPropertyOf dcterms:subject ;
+    rdfs:domain ek:WebPage ; rdfs:range ek:Concept ; rdfs:label "razmatra pojam"@sr .
+ek:mentionsTerm a owl:ObjectProperty ;
+    rdfs:domain ek:WebPage ; rdfs:range ek:Term ; rdfs:label "pominje izraz"@sr .
+
+# Paralelna mesta
+ek:fromPage a owl:ObjectProperty ; rdfs:label "sa stranice"@sr ; rdfs:domain ek:PageCorrespondence ; rdfs:range ek:WebPage .
+ek:toPublication a owl:ObjectProperty ; rdfs:label "u publikaciji"@sr ; rdfs:domain ek:PageCorrespondence ; rdfs:range ek:Publication .
+ek:correspondsTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain ek:WebPage ; rdfs:range ek:WebPage ; rdfs:label "odgovara stranici"@sr .
+
+# Pojam <-> izraz. Standardni smer je SKOS-XL (Concept skosxl:prefLabel/altLabel Term);
+# ek:expresses je čitljiv obrnuti smer za vizuelizaciju.
+ek:expresses a owl:ObjectProperty ;
+    rdfs:domain ek:Term ; rdfs:range ek:Concept ; rdfs:label "izražava pojam"@sr .
+
+# Veze među izrazima – podsvojstva skosxl:labelRelation (SKOS-XL usklađeno)
+ek:distinguishedFrom a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:subPropertyOf skosxl:labelRelation ; rdfs:label "razlikuje se od"@sr .
+ek:derivedFrom a owl:ObjectProperty ;
+    rdfs:subPropertyOf skosxl:labelRelation ; rdfs:label "izveden iz"@sr .
+ek:variantOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf skosxl:labelRelation ; rdfs:label "pravopisna varijanta"@sr ;
+    rdfs:comment "Samo oblik reči. NE implicira isti pojam."@sr .
+ek:renderedAs a owl:ObjectProperty ;
+    rdfs:subPropertyOf skosxl:labelRelation ; rdfs:label "preveden kao"@sr ;
+    rdfs:comment "Prečica izvorni izraz -> ciljni izraz; pun kontekst je u ek:TermRendering."@sr .
+
+# Prevodno rešenje
+ek:sourceTerm    a owl:ObjectProperty ; rdfs:label "izvorni izraz"@sr ; rdfs:domain ek:TermRendering ; rdfs:range ek:Term .
+ek:targetTerm    a owl:ObjectProperty ; rdfs:label "ciljni izraz"@sr ; rdfs:domain ek:TermRendering ; rdfs:range ek:Term .
+ek:inPublication a owl:ObjectProperty ; rdfs:label "u publikaciji"@sr ; rdfs:domain ek:TermRendering ; rdfs:range ek:Publication .
+ek:byTranslator  a owl:ObjectProperty ; rdfs:label "prevodilac"@sr ; rdfs:domain ek:TermRendering ; rdfs:range ek:Person .
+
+# Leksikonska odrednica
+ek:entryOf          a owl:ObjectProperty ; rdfs:label "odrednica u"@sr ; rdfs:domain ek:LexiconEntry ; rdfs:range ek:Publication .
+ek:headword         a owl:ObjectProperty ; rdfs:label "naslovni izraz"@sr ; rdfs:domain ek:LexiconEntry ; rdfs:range ek:Term .
+ek:describesConcept a owl:ObjectProperty ; rdfs:label "opisuje pojam"@sr ; rdfs:domain ek:LexiconEntry ; rdfs:range ek:Concept .
+
+# ---------------------------------------------------------------------
+#  Svojstva podataka
+# ---------------------------------------------------------------------
+ek:gaNumber       a owl:DatatypeProperty ; rdfs:range xsd:string .
+ek:abbreviation   a owl:DatatypeProperty ; rdfs:range xsd:string .
+ek:collectionKey  a owl:DatatypeProperty ; rdfs:range xsd:string .
+ek:pageNumber     a owl:DatatypeProperty ; rdfs:domain ek:WebPage ; rdfs:range xsd:string .
+ek:pageType       a owl:DatatypeProperty ; rdfs:domain ek:WebPage ; rdfs:range xsd:string .
+ek:charCount      a owl:DatatypeProperty ; rdfs:domain ek:WebPage ; rdfs:range xsd:integer .
+ek:toPageRange    a owl:DatatypeProperty ; rdfs:domain ek:PageCorrespondence ; rdfs:range xsd:string .
+ek:entryNumber    a owl:DatatypeProperty ; rdfs:domain ek:LexiconEntry ; rdfs:range xsd:string .
+ek:renderingKind  a owl:DatatypeProperty ; rdfs:domain ek:TermRendering ; rdfs:range xsd:string ;
+    rdfs:comment "translation_in_text | translator_note | lexicon_heading | gloss"@sr .
+ek:evidenceText   a owl:DatatypeProperty ; rdfs:domain ek:Assertion ; rdfs:range xsd:string .
+ek:verification   a owl:DatatypeProperty ; rdfs:domain ek:Assertion ; rdfs:range xsd:string ;
+    rdfs:comment "exact | normalized | url"@sr .
+ek:extractionMethod a owl:DatatypeProperty ; rdfs:domain ek:Assertion ; rdfs:range xsd:string .
+ek:evidenceCount  a owl:DatatypeProperty ; rdfs:domain ek:Assertion ; rdfs:range xsd:integer ;
+    rdfs:comment "Ukupan broj dokaza za trojku kada nisu svi sačuvani pojedinačno (autor/naslov ponovljen na svakoj stranici)."@sr .
+# Preuzeto: dcterms:title, dcterms:language, dcterms:date, foaf:name, skosxl:literalForm,
+# skos:inScheme, prov:wasDerivedFrom, prov:wasGeneratedBy, prov:startedAtTime.

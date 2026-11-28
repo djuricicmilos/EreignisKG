@@ -1,0 +1,16 @@
+# Poreklo: za svaki prevod izraza "Seyn" vrati stranicu i doslovni citat
+# (potrebni su i ereignis_kg.ttl i ereignis_provenance.ttl)
+PREFIX ek:     <https://beyng.com/kg/ontology#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?prevod ?stranica ?citat ?metod
+WHERE {
+  ?src skosxl:literalForm "Seyn"@de .
+  ?src ek:renderedAs ?tgt .
+  ?tgt skosxl:literalForm ?prevod .
+  ?a rdf:subject ?src ; rdf:predicate ek:renderedAs ; rdf:object ?tgt ;
+     prov:wasDerivedFrom ?stranica ; ek:evidenceText ?citat ; ek:extractionMethod ?metod .
+}
+LIMIT 50
