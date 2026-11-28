@@ -1,250 +1,79 @@
-# EreignisKG
-Knowledge Graph construction and GraphRAG-powered semantic search for beyng.com (Ereignis), a comprehensive digital collection of Martin Heidegger's works, translations, and scholarly research.
+# Neo4j Aura
 
-**Website:** [beyng.com](https://beyng.com/)
+__Neo4j Aura__ je cloud platforma za upravljanje graf bazama podataka. U okviru nje dostupna je AuraDB, graf baza koja se može povezati sa aplikacijom.
 
-## Web scraping — distribuirano prikupljanje podataka
+### AuraDB Free tier
+Besplatan sloj namenjen učenju, prototipovima i manjim projektima.
+| Ograničenje | Vrednost | 
+| --- | --- |
+| Nodes | 200.000 |
+| Relationships | 400.000 |
+| Storage | 1 GB |
 
-### 1. Cilj
+## Document Intelligence
 
-U okviru projekta EreignisKG implementiran je distribuirani web crawler za prikupljanje podataka sa sajta [beyng.com](https://www.beyng.com/), koji sadrži tekstove i druge materijale povezane sa filozofijom Martina Hajdegera.
+_Document Intelligence_ je preview alat koji transformiše nestrukturirane dokumente u strukturirani graf znanja.
+Automatski generiše početni model grafa, identifikuje entitete, veze i atribute, a zatim iz dokumenata izvlači podatke prema definisanom modelu.
 
-Prikupljeni podaci predstavljaju osnovu za dalju obradu pomoću velikih jezičkih modela (LLM), ekstrakciju entiteta i relacija, izgradnju grafa znanja u Neo4j i implementaciju semantičke pretrage.
+### Proces
+1. Dodavanje dokumenata
+2. Generisanje modela grafa
+3. Izmena i dorada modela
+4. Ispravljanje grešaka
+5. Import u AuraDB
 
-Radi efikasnije raspodele posla, scraping je organizovan tako da tri studenta istovremeno prikupljaju različite stranice sajta sa svojih računara.
+Podržan je import do __20 lokalnih__ dokumenata.
 
-### 2. Korišćene tehnologije
+### Proces obrade dokumenata
 
-| Tehnologija | Namena |
-|---|---|
-| Python | Implementacija crawlera |
-| Requests | Slanje HTTP zahteva |
-| BeautifulSoup i lxml | Parsiranje HTML dokumenata |
-| SQLite | Evidencija URL-ova, statusa i linkova |
-| SHA-256 | Deterministička raspodela URL-ova |
-| urllib.robotparser | Provera pravila iz robots.txt |
-| uv | Upravljanje Python okruženjem i zavisnostima |
-| Git/GitHub | Verziona kontrola i deljenje rezultata |
+1. __Document parsing__ – izdvajanje teksta iz dokumenata.
+2. __Document chunking__ – podela teksta na manje delove.
+3. __Chunk embedding__ – pretvaranje delova teksta u embedding pomoću modela `gemini-embedding-001`.
+4. __Entity and relationship extraction__ – izdvajanje entiteta i veza definisanih modelom grafa.
+5. __Entity__ resolution – deduplikacija entiteta na osnovu vrednosti definisanog ključnog atributa, nakon pretvaranja u mala slova.
+6. __Import__ – kreiranje grafa u AuraDB.
 
-### 3. Struktura projekta
+### Leksički graf
 
-```text
-EreignisKG/
-├── src/
-│   └── ereigniskg/
-│       ├── __init__.py
-│       ├── crawler.py
-│       ├── split_crawl.py
-│       ├── merge_crawls.py
-│       ├── inventory.py
-│       └── parse.py
-├── data/
-│   ├── worker_0/
-│   ├── worker_1/
-│   ├── worker_2/
-│   └── merged_round_1/
-├── pyproject.toml
-├── uv.lock
-└── README.md
-```
+Pored izdvojenih entiteta, _Document Intelligence_ kreira i leksički graf koji povezuje dokumente, njihove delove i pronađene entitete.
 
-Glavne komponente sistema su:
+| Element | Opis | 
+| --- | --- |
+| Document | Izvorni dokument, identifikovan pomoću _path_ atributa |
+|  Chunk |  Deo dokumenta |
+|  CHUNK_TO_DOCUMENT | Povezuje chunk sa izvornim dokumentom  |
+|  NEXT_CHUNK | Povezuje uzastopne _chunk_-ove  |
+|  NOTE_TO_CHUNK | Povezuje entitete sa _chunk_-ovima iz kojih su izdvojeni  |
 
-- **`crawler.py`** — preuzimanje HTML stranica, otkrivanje novih URL-ova i evidencija rezultata.
-- **`split_crawl.py`** — raspodela URL-ova između tri workera.
-- **`merge_crawls.py`** — objedinjavanje rezultata pojedinačnih workera.
-- **`inventory.py`** — generisanje inventara prikupljenih stranica.
-- **`parse.py`** — priprema i izdvajanje tekstualnog sadržaja iz preuzetih dokumenata.
+Svi izdvojeni entiteti dobijaju i _Entity_ labelu.
 
-### 4. Princip distribuiranog scrapinga
+## Rezultati
 
-Svaki student pokreće crawler sa različitim `worker-id` parametrom i koristi zasebnu SQLite bazu.
+Na osnovu konteksta domena i 20 fajlova (oko 40 parsiranih HTML stranica), _Document Intelligence_ je generisao početni model grafa.
 
-Za određivanje workera kojem URL pripada koristi se deterministička hash funkcija:
+Prepoznati entiteti:
+* __Philosopher__
+* __Work__
+* __Document__
+* __Concept__
 
-```python
-from hashlib import sha256
+Generisane veze:
+* MENTIONS_PHILOSOPHER
+* AUTHORED
+* REFERENCES_WORK
+* REPRESENTS_WORK
+* DISCUSSES_CONCEPT
+* RELATES_TO_CONCEPT
 
-def owner(url, workers):
-    return int(
-        sha256(url.encode("utf-8")).hexdigest(), 16
-    ) % workers
-```
+Generisani model zahteva ručnu doradu, jer nisu prepoznati svi potrebni entiteti i odnosi.
 
-Za tri workera rezultat je `0`, `1` ili `2`.
+### Prednosti i nedostaci
 
-Ovakva raspodela omogućava da svaki URL ima unapred određenog workera i smanjuje mogućnost duplog preuzimanja.
+__Prednosti__
+* Korišćenje cloud resursa
+* Automatsko izdvajanje podataka iz dokumenata
+* Generisanje početnog modela grafa
 
-Tokom rada crawler otkriva nove linkove. Pošto novootkriveni URL može pripadati drugom workeru, nakon jednog kruga rada potrebno je objediniti baze i ponovo raspodeliti preostale URL-ove.
-
-### 5. Instalacija
-
-Projekat koristi `uv` za upravljanje zavisnostima.
-
-Instalacija biblioteka:
-
-```powershell
-uv sync
-```
-
-Provera dostupnih komandi:
-
-```powershell
-uv run python -m ereigniskg.crawler --help
-uv run python -m ereigniskg.split_crawl --help
-uv run python -m ereigniskg.merge_crawls --help
-```
-
-### 6. Inicijalizacija početnih baza
-
-Inicijalizaciju prvog kruga izvršava jedan student:
-
-```powershell
-uv run python -m ereigniskg.crawler --workers 3 --worker-id 0 --data-dir data/worker_0 --limit 0
-```
-
-Nakon formiranja početnog reda URL-ova, pokreće se raspodela:
-
-```powershell
-uv run python -m ereigniskg.split_crawl --source data/worker_0/crawl.db --root data --workers 3
-```
-
-Time se formiraju zasebne baze za sva tri workera.
-
-### 7. Pokretanje crawlera
-
-**Worker 0**
-
-```powershell
-uv run python -m ereigniskg.crawler --workers 3 --worker-id 0 --data-dir data/worker_0 --no-sitemap
-```
-
-**Worker 1**
-
-```powershell
-uv run python -m ereigniskg.crawler --workers 3 --worker-id 1 --data-dir data/worker_1 --no-sitemap
-```
-
-**Worker 2**
-
-```powershell
-uv run python -m ereigniskg.crawler --workers 3 --worker-id 2 --data-dir data/worker_2 --no-sitemap
-```
-
-Za probno pokretanje može se dodati `--limit 20`.
-
-Crawler koristi postojeću SQLite bazu, što omogućava nastavak rada nakon prekida bez ponovnog preuzimanja već uspešno obrađenih stranica.
-
-### 8. Čuvanje rezultata
-
-Svaki worker podatke čuva u svom direktorijumu:
-
-```text
-data/
-├── worker_0/
-│   ├── crawl.db
-│   └── raw/
-├── worker_1/
-│   ├── crawl.db
-│   └── raw/
-└── worker_2/
-    ├── crawl.db
-    └── raw/
-```
-
-Baza `crawl.db` sadrži informacije o URL-ovima i njihovim statusima, kao i otkrivenim hiperlinkovima.
-
-Najvažniji statusi su:
-
-| Status | Značenje |
-|---|---|
-| `pending` | URL čeka obradu |
-| `in_progress` | Obrada je u toku |
-| `done` | Stranica je uspešno preuzeta |
-| `http_error` | HTTP greška |
-| `failed` | Neuspešno preuzimanje |
-| `skipped_type` | Nepodržani tip datoteke |
-| `skipped_robots` | URL nije dozvoljen prema robots.txt |
-| `redirected` | URL preusmerava na drugu adresu |
-
-### 9. Rezultati prvog kruga — worker 2
-
-Prvi duži krug scrapinga workera 2 završen je 23. novembra 2026. godine.
-
-| Metrika | Broj |
-|---|---:|
-| Uspešno preuzete stranice (`done`) | 4.236 |
-| URL-ovi koji čekaju obradu (`pending`) | 1.357 |
-| HTTP greške (`http_error`) | 37 |
-| Preskočeni tipovi (`skipped_type`) | 6 |
-
-Završni ispis crawlera:
-
-```text
-INFO Red je prazan.
-INFO Kraj kruga | done=4236, http_error=37, pending=1357, skipped_type=6
-```
-
-Poruka „Red je prazan“ znači da worker 2 u tom trenutku nema dodatnih URL-ova koji su njemu dodeljeni. Preostali URL-ovi sa statusom `pending` biće uzeti u obzir prilikom narednog objedinjavanja i raspodele.
-
-Ovi podaci predstavljaju rezultat samo workera 2, a ne zbirne rezultate sva tri studenta.
-
-### 10. Obrada grešaka i odgovorno preuzimanje
-
-Crawler proverava `robots.txt`, beleži HTTP i mrežne greške i omogućava ponovne pokušaje za određene neuspešne zahteve.
-
-Tokom rada zabeležene su povremene DNS greške i prekidi mrežne konekcije.
-
-Prilikom paralelnog rada potrebno je voditi računa o ukupnoj učestalosti zahteva prema serveru. Ako se pojave indikacije ograničavanja pristupa ili preopterećenja (`403`, `429`, `503`), scraping treba obustaviti i proveriti uslove pristupa.
-
-Preuzimanje dostupnog sadržaja i dozvola za njegovu redistribuciju nisu isto. Pre javnog deljenja punih HTML dokumenata potrebno je proveriti odgovarajuća prava i dozvole.
-
-### 11. GitHub sinhronizacija
-
-Za objedinjavanje rezultata koristi se zajednička Git grana `scrape`.
-
-Svaki student šalje podatke svog workera nakon zaustavljanja crawlera.
-
-Primer za worker 2:
-
-```powershell
-git add data/worker_2/
-git commit -m "Worker 2 - round 1 results"
-git pull --rebase origin scrape
-git push origin scrape
-```
-
-Odvojeni direktorijumi smanjuju rizik od konflikata pri istovremenom radu, jer svaki student menja sopstvenu SQLite bazu.
-
-### 12. Objedinjavanje rezultata
-
-Kada sva tri studenta završe krug rada, rezultati se objedinjuju:
-
-```powershell
-uv run python -m ereigniskg.merge_crawls --root data --output data/merged_round_1 --workers 3
-```
-
-Nakon toga ponovo se raspodeljuju preostali i novootkriveni URL-ovi:
-
-```powershell
-uv run python -m ereigniskg.split_crawl --source data/merged_round_1/crawl.db --root data --workers 3
-```
-
-Ovaj postupak ponavlja se dok se ne obrade svi relevantni otkriveni URL-ovi.
-
-### 13. Dalji koraci
-
-Nakon završetka scrapinga planirana je obrada prikupljenih stranica pomoću modula `inventory.py` i `parse.py`.
-
-Dobijeni tekstualni podaci koristiće se za LLM ekstrakciju entiteta i relacija, izgradnju grafa znanja u Neo4j i razvoj semantičke pretrage.
-
-### 14. Ograničenja
-
-Trenutna implementacija ima nekoliko ograničenja:
-
-- Workeri ne razmenjuju novootkrivene URL-ove u realnom vremenu.
-- Potrebno je periodično objedinjavanje i ponovno raspoređivanje URL-ova.
-- Hash raspodela ne garantuje potpuno jednako opterećenje.
-- Mrežne i HTTP greške mogu ostaviti deo URL-ova neobrađenim.
-- Veliki broj HTML datoteka i SQLite baze povećavaju veličinu Git repozitorijuma.
-- Potrebno je proveriti potpunost konačnog korpusa i dozvole za dalje korišćenje sadržaja.
+__Nedostaci__
+* Model grafa zahteva značajnu ručnu doradu
+* Potrebno je dodati nedostajuće entitete i veze
