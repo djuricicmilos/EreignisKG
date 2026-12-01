@@ -124,23 +124,27 @@ def _overlap_suffix(units: list[str], overlap_tokens: int, token_count: Callable
 
 # funkcija koja ce praviti chunkove po stranicama dokumenta
 def chunk_pages(
-    pages: list[dict],
+    pages: list[PageRecord],
     max_tokens: int = 700,
     overlap_tokens: int = 100,
     encoding_name: str = "cl100k_base",
     min_chars: int = 1,
 ) -> list[Chunk]:
     all_chunks: list[Chunk] = []
+
     for page in pages:
-        if len(page["text"].strip()) < min_chars:
+        if len(page.text.strip()) < min_chars:
             continue
+
         page_chunks = chunk_page(
             page,
             max_tokens=max_tokens,
             overlap_tokens=overlap_tokens,
             encoding_name=encoding_name,
         )
+
         all_chunks.extend(page_chunks)
+
     return all_chunks
 
 def chunk_page(
@@ -181,14 +185,14 @@ def chunk_page(
             chunks_text.append(final_text)
 
     result: list[Chunk] = []
-    for index, text in enumerate(text):
+    for index, text in enumerate(chunks_text):
         id = hashlib.sha256(f"{page.url}\x1f{index}\x1f{text}".encode("utf-8")).hexdigest()[:24]
         result.append(
             Chunk(
                 chunk_id=id,
                 page_url=page.url,
                 page_title=page.title,
-                page_type=page.type,
+                page_type=page.page_type,
                 headings=page.headings,
                 chunk_index=index,
                 text=text,
