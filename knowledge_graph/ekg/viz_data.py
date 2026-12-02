@@ -17,7 +17,7 @@ from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import RDF, RDFS, SKOS
 
 from . import config
-from .rdf_build import EK, RES, SKOSXL, curie, iri_part
+from .rdf_build import EK, RES, SKOSXL, RDFBuilder, curie, iri_part
 
 MAX_EVIDENCE = 3          # citata po vezi u prikazu (svi su i dalje u provenance.ttl)
 EVIDENCE_CHARS = 300
@@ -79,7 +79,7 @@ def build_viz_data(rdf_dir=config.OUT_DIR / "rdf", kg_dir=config.KG_DIR) -> dict
         ents = json.load(fh)
     id2uri = {}
     for e in ents:
-        id2uri[e["id"]] = URIRef(e["sources"][0]) if e["type"] == "WebPage" and e["sources"] \
+        id2uri[e["id"]] = RDFBuilder.page_uri(e["sources"][0]) if e["type"] == "WebPage" and e["sources"] \
             else URIRef(str(RES) + iri_part(e["id"]))
     sources = {id2uri[e["id"]]: e["sources"][:5] for e in ents}
 

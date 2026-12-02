@@ -1,0 +1,10 @@
+PREFIX ek: <https://beyng.com/kg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?source ?sourceTitle ?target ?targetTitle ?publicationTitle WHERE {
+  ?source ek:citesPage ?target .
+  OPTIONAL { ?source rdfs:label ?sourceTitle }
+  OPTIONAL { ?target rdfs:label ?targetTitle }
+  OPTIONAL { ?target ek:pageOf ?publication . ?publication rdfs:label ?publicationTitle }
+}
+ORDER BY ?source ?target
+LIMIT 100

@@ -115,7 +115,7 @@ const SHAPES = { Concept:"diamond", Term:"box", TermRendering:"triangle", Person
   PageCorrespondence:"square", GAVolume:"hexagon", Translation:"hexagon", Publication:"hexagon",
   ResearchWork:"hexagon", Paper:"hexagon", Lexicon:"hexagon", Work:"dot", WorkTranslation:"dot", LexiconEntry:"dot" };
 const DEFAULT_HIDDEN_TYPES = new Set(["WebPage", "PageCorrespondence"]);
-const DEFAULT_HIDDEN_PREDS = new Set(["renderedAs", "correspondsTo"]);   // prečice; pun put ide preko prevodnog rešenja
+const DEFAULT_HIDDEN_PREDS = new Set(["renderedAs", "correspondsTo", "linksTo", "nextPage", "previousPage"]);   // prečice; pun put ide preko prevodnog rešenja
 const HUB = 60;   // čvor sa više veza ne širi podgraf na dubini > 1 (proširuje se duplim klikom)
 const PRESETS = ["Ereignis", "Seyn", "Dasein", "ἀλήθεια", "Martin Heidegger", "Being and Time (M&R)", "Beiträge zur Philosophie (Vom Ereignis)"];
 

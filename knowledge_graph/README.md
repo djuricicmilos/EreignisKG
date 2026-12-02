@@ -96,3 +96,58 @@ python visualize.py --open            # outputs\viz\ereignis_kg.html   – podgr
 - Prelaz mišem ističe susede, klik prikazuje veze i link „Otvori podgraf u detaljnom prikazu".
 - „Rasporedi samo izabrane tipove": npr. samo pojmovi + publikacije + osobe + prevodna rešenja – mnogo čitljivije.
 - `ereignis_kg.gexf` otvori u Gephi (File → Open), Layout → ForceAtlas 2, boje su već upisane.
+
+## Proširenje v0.3.0 – ekstrakcija znanja iz hiperlinkova
+
+Opciona deterministička faza (`--links`) koristi originalne HTML dokumente, manifest
+sa SHA-256 heševima i objedinjenu crawl bazu. Ne menja tekst `pages.jsonl`, Claude
+prompt, chunking, identifikatore poslova ili prethodni keš.
+
+### Ulazni fajlovi
+
+- `data/all/pages.jsonl` i `data/all/source_manifest.json` iz ispravljenog korpusa
+- `data/raw.zip` – kompletna originalna RAW arhiva (HTML i PDF)
+- `data/merged_round_1/crawl.db` – iz dostavljenog `data.zip`
+
+Putanje se mogu promeniti preko `EKG_DATA`, `EKG_LINK_MANIFEST`, `EKG_LINK_RAW_ZIP`
+i `EKG_LINK_CRAWL_DB`. U PowerShell-u iz korena originalnog projekta:
+
+```powershell
+python -m pip install -r requirements.txt
+$env:EKG_DATA = "$PWD\data\all\pages.jsonl"
+python run_extract.py deterministic --links
+python run_extract.py verify det
+python -m pytest -q
+python run_extract.py llm-estimate --scope all
+```
+
+`--links` je opt-in: stari eksperiment ostaje ponovljiv bez opcije. Rezultati se
+upisuju u postojeći `outputs/deterministic/`, zato prvo sačuvati prethodne rezultate.
+Ne brisati `outputs/llm/cache/`. Nakon kompletne LLM ekstrakcije: `merge --scope all`,
+`verify kg`, `build_rdf.py`, `visualize.py`. Prilikom verifikacije zadržati RAW,
+manifest i bazu na istim putanjama. SPARQL: `queries/07_citirane_stranice.rq`.
+
+### Pravila i ograničenja
+
+- Tačno poklapanje normalizovanog para (src, dst) sa crawl bazom, provera heša
+  izvornog HTML-a; fragment cilja sačuvan u dokazu i auditu, RDF čvor je stranica.
+- `citesPage` i postojeći `cites`: numerisana napomena sa eksplicitnim signalom
+  citiranja i brojem koji odgovara ciljnoj stranici; ili eksplicitno upućivanje na
+  odeljak sa fragmentom. Sam numerički link ne znači citiranje.
+- `correspondsTo`: eksplicitna paginaciona oznaka i već poznat bibliografski odnos
+  prevoda. Ne izjednačava cele tekstove stranica.
+- `nextPage`/`previousPage`: eksplicitna navigaciona oznaka i uzastopni brojevi
+  stranica unutar iste poznate publikacije.
+- `linksTo`: preostali direktni linkovi između jednoznačno identifikovanih
+  WebPage čvorova; nisu automatski semantičke reference.
+- Tehnički, eksterni, nepoznati, samoreferentni i dvosmisleni linkovi ostaju u
+  auditu. `beyng.is` se ne poistovećuje automatski sa `beyng.com`. TOC kandidati
+  ne stvaraju automatski `contains` niti identitet prevoda. PDF hiperlinkovi se
+  ne ekstrahuju u ovoj verziji.
+- `outputs/deterministic/link_audit.jsonl` čuva svako pojavljivanje HTML linka
+  (uključujući izostavljene), originalni href, ciljni URL sa fragmentom, anchor,
+  kontekst, klasifikaciju i dokaz. `report.json` sadrži brojeve novih činjenica
+  po predikatu. `verify` ponovo proverava pojavljivanje linka iz RAW HTML-a i
+  crawl baze; ne dokazuje stručnu semantičku ispravnost klasifikacije.
+- Opšte i navigacione veze su podrazumevano skrivene u detaljnom prikazu; mogu se
+  uključiti filterom. Kompletan graf ih prikazuje.

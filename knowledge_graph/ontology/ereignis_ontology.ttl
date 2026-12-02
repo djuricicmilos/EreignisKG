@@ -23,7 +23,7 @@
 
 <https://beyng.com/kg/ontology> a owl:Ontology ;
     rdfs:label "Ereignis KG ontology"@en , "Ereignis KG ontologija"@sr ;
-    owl:versionInfo "0.2.1" ;
+    owl:versionInfo "0.3.0" ;
     rdfs:seeAlso <http://www.w3.org/2008/05/skos-xl> .
 
 ek:HeideggerConcepts a skos:ConceptScheme ;
@@ -184,3 +184,17 @@ ek:evidenceCount  a owl:DatatypeProperty ; rdfs:domain ek:Assertion ; rdfs:range
     rdfs:comment "Ukupan broj dokaza za trojku kada nisu svi sačuvani pojedinačno (autor/naslov ponovljen na svakoj stranici)."@sr .
 # Preuzeto: dcterms:title, dcterms:language, dcterms:date, foaf:name, skosxl:literalForm,
 # skos:inScheme, prov:wasDerivedFrom, prov:wasGeneratedBy, prov:startedAtTime.
+
+# Hiperlinkovi: ne podrazumevaju identitet niti citiranje.
+ek:linksTo a owl:ObjectProperty ;
+    rdfs:domain ek:WebPage ; rdfs:range ek:WebPage ;
+    rdfs:label "upućuje na stranicu"@sr .
+ek:citesPage a owl:ObjectProperty ; rdfs:subPropertyOf dcterms:references, ek:linksTo ;
+    rdfs:domain ek:WebPage ; rdfs:range ek:WebPage ;
+    rdfs:label "citira stranicu"@sr .
+ek:nextPage a owl:ObjectProperty ; rdfs:subPropertyOf ek:linksTo ;
+    rdfs:domain ek:WebPage ; rdfs:range ek:WebPage ;
+    owl:inverseOf ek:previousPage ; rdfs:label "naredna stranica"@sr .
+ek:previousPage a owl:ObjectProperty ; rdfs:subPropertyOf ek:linksTo ;
+    rdfs:domain ek:WebPage ; rdfs:range ek:WebPage ;
+    rdfs:label "prethodna stranica"@sr .

@@ -29,6 +29,16 @@ def cmd_deterministic(args):
     pages, parse_errors = read_pages(config.DATA_PATH)
     ex = DeterministicExtractor(pages)
     st = ex.run()
+    link_report = None
+    if args.links:
+        from ekg.link_extract import RawLinks, extract_links
+        with RawLinks(config.LINK_MANIFEST, config.LINK_RAW_ZIP, config.LINK_CRAWL_DB) as raw:
+            if {p["url"] for p in pages} != set(raw.manifest):
+                raise ValueError("Manifest and pages.jsonl URL sets differ")
+            link_report = extract_links(st, raw, config.DET_DIR / "link_audit.jsonl")
+        if link_report["errors"]:
+            raise RuntimeError(f"RAW link extraction failed: {link_report['errors'][:5]}")
+        print(json.dumps(link_report, ensure_ascii=False, indent=1))
     extra = {
         "run": {"started": datetime.now(timezone.utc).isoformat(), "seconds": round(time.time() - t0, 1),
                 "extractor_version": config.EXTRACTOR_VERSION, "input": str(config.DATA_PATH)},
@@ -49,6 +59,8 @@ def cmd_deterministic(args):
         "translationOf_from_footers": ex.stats["translationOf_from_footers"],
         "manual_review_candidates": len(ex.review),
     }
+    if link_report is not None:
+        extra["links"] = link_report
     report = st.dump(config.DET_DIR, extra)
     config.DET_DIR.mkdir(parents=True, exist_ok=True)
     for name, data in [("skipped.json", ex.skipped), ("failed.json", ex.failed + parse_errors),
@@ -119,6 +131,7 @@ def cmd_merge(args):
     dups = merged.duplicate_candidates()
     report = merged.dump(config.KG_DIR, {"documents": det_report["documents"], "llm": llm_report,
                                          "duplicate_candidates": len(dups),
+                                         "links": det_report.get("links"),
                                          "term_corrections_applied": len(corr_log),
                                          "concept_merges": len(merge_log)})
     with open(config.KG_DIR / "duplicate_candidates.json", "w", encoding="utf-8") as fh:
@@ -137,11 +150,17 @@ def cmd_verify(args):
     ok, bad = Counter(), []
     with open(target / "facts.json", encoding="utf-8") as fh:
         facts = json.load(fh)
+    raw = None
+    if any(ev["verification"] == "html:link" for f in facts for ev in f["evidence"]):
+        from ekg.link_extract import RawLinks
+        raw = RawLinks(config.LINK_MANIFEST, config.LINK_RAW_ZIP, config.LINK_CRAWL_DB)
     for f in facts:
         for ev in f["evidence"]:
             rec = pages.get(ev["url"])
             kind = ev["verification"]
-            if rec is None:
+            if kind == "html:link":
+                good = rec is not None and raw.verify(ev["url"], ev["text"])
+            elif rec is None:
                 good = kind == "url" and ev["url"].startswith("https://www.beyng.com/pages/")  # URL kolekcije
             elif kind == "url":
                 good = norm(ev["text"]) in rec["url"] or ev["text"] == rec["url"]
@@ -151,11 +170,15 @@ def cmd_verify(args):
                 heads = {norm(h) for h in rec.get("headings") or []}
                 good = all(norm(part) in heads for part in ev["text"].split(" | "))
             else:
-                pt = texts.setdefault(ev["url"], PageText(rec.get("text") or ""))
+                if ev["url"] not in texts:
+                    texts[ev["url"]] = PageText(rec.get("text") or "")
+                pt = texts[ev["url"]]
                 good = pt.verify(ev["text"]) is not None
             ok[(kind, good)] += 1
             if not good:
                 bad.append({"fact": f["id"], **ev})
+    if raw is not None:
+        raw.close()
     summary = {f"{k}:{'OK' if g else 'NIJE PRONAĐEN'}": v for (k, g), v in sorted(ok.items())}
     print(json.dumps({"evidence_checked": sum(ok.values()), "by_kind": summary, "not_found": len(bad)},
                      ensure_ascii=False, indent=1))
@@ -166,7 +189,9 @@ def cmd_verify(args):
 def main():
     ap = argparse.ArgumentParser(description="Ereignis KG – ekstrakcija entiteta i veza")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("deterministic").set_defaults(fn=cmd_deterministic)
+    p = sub.add_parser("deterministic")
+    p.add_argument("--links", action="store_true", help="Dodaj veze iz originalnog HTML-a i crawl.db")
+    p.set_defaults(fn=cmd_deterministic)
     for name, fn in [("llm-estimate", cmd_llm_estimate), ("llm-sync", cmd_llm_sync),
                      ("llm-batch-submit", cmd_llm_batch_submit), ("merge", cmd_merge)]:
         p = sub.add_parser(name)

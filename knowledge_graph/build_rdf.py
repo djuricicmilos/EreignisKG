@@ -16,6 +16,7 @@ from rdflib import Graph
 from ekg import config
 from ekg.rdf_build import RDFBuilder
 
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 

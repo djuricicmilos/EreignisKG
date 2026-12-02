@@ -1,0 +1,166 @@
+{
+  "deterministic": {
+    "entities_total": 15249,
+    "entities_by_type": {
+      "WebPage": 13186,
+      "PageCorrespondence": 1172,
+      "Translation": 200,
+      "Publication": 147,
+      "Person": 122,
+      "ResearchWork": 107,
+      "GAVolume": 103,
+      "Paper": 84,
+      "Work": 80,
+      "WorkTranslation": 22,
+      "Term": 10,
+      "LexiconEntry": 5,
+      "Concept": 5,
+      "TermRendering": 5,
+      "Lexicon": 1
+    },
+    "facts_valid": 103933,
+    "facts_rejected": 0,
+    "rejected_by_reason": {},
+    "facts_by_predicate": {
+      "ek:linksTo": 16085,
+      "dcterms:title": 13742,
+      "ek:pageType": 13186,
+      "ek:charCount": 13186,
+      "ek:pageOf": 12997,
+      "dcterms:language": 12744,
+      "ek:pageNumber": 12131,
+      "ek:cites": 2603,
+      "ek:fromPage": 1172,
+      "ek:toPublication": 1172,
+      "ek:toPageRange": 1172,
+      "ek:correspondsTo": 1122,
+      "ek:hasAuthor": 488,
+      "ek:citesPage": 460,
+      "ek:collectionKey": 302,
+      "ek:gaNumber": 293,
+      "ek:translationOf": 204,
+      "ek:translatedBy": 133,
+      "foaf:name": 123,
+      "ek:presentsText": 107,
+      "ek:contains": 104,
+      "dcterms:alternative": 97,
+      "dcterms:date": 76,
+      "ek:nextPage": 61,
+      "ek:previousPage": 48,
+      "ek:hasTranslationIn": 33,
+      "ek:translationOfWork": 14,
+      "skosxl:literalForm": 10,
+      "ek:headword": 10,
+      "ek:entryNumber": 5,
+      "ek:entryOf": 5,
+      "skosxl:prefLabel": 5,
+      "ek:describesConcept": 5,
+      "skosxl:altLabel": 5,
+      "ek:sourceTerm": 5,
+      "ek:targetTerm": 5,
+      "ek:renderingKind": 5,
+      "ek:inPublication": 5,
+      "ek:renderedAs": 5,
+      "ek:discussesConcept": 5,
+      "ek:abbreviation": 3
+    },
+    "evidence_by_method": {
+      "det:url": 77665,
+      "det:link:linksTo": 19288,
+      "det:signature": 8046,
+      "det:footer_corresp": 2515,
+      "det:inline_marker": 2339,
+      "det:citation": 2314,
+      "det:translator": 1152,
+      "det:link:citesPage": 970,
+      "det:dict_page": 442,
+      "det:lexicon_heading": 80,
+      "det:link:nextPage": 61,
+      "det:link:previousPage": 48,
+      "det:anthology": 24,
+      "det:link:correspondsTo": 18,
+      "det:title_match": 11
+    },
+    "type_conflicts": [],
+    "type_conflicts_total": 0,
+    "run": {
+      "started": "2026-12-02T09:27:25.650649+00:00",
+      "seconds": 46.1,
+      "extractor_version": "0.3.0",
+      "input": "/tmp/ekglink/EKG-Exp1/data/all/pages.jsonl"
+    },
+    "documents": {
+      "lines_read": 14677,
+      "json_parse_errors": 0,
+      "processed": 13186,
+      "skipped": 1491,
+      "skipped_by_reason": {
+        "app_shell_no_content": 1465,
+        "empty_text": 26
+      },
+      "failed": 0,
+      "by_page_type_processed": {
+        "other": 117,
+        "paper": 447,
+        "bibliography_or_tool": 101,
+        "gesamtausgabe_list": 1,
+        "book_page": 12520
+      }
+    },
+    "collections": 302,
+    "collections_by_type": {
+      "Publication": 7,
+      "GAVolume": 99,
+      "ResearchWork": 86,
+      "Translation": 109,
+      "Lexicon": 1
+    },
+    "correspondsTo_resolved": 1121,
+    "title_match_links": 11,
+    "translationOf_from_footers": 1,
+    "manual_review_candidates": 75,
+    "links": {
+      "counts": {
+        "html_documents": 14543,
+        "self_or_fragment": 10777,
+        "navigation_review": 610,
+        "target_not_in_graph": 18197,
+        "ek:linksTo": 19288,
+        "technical": 1981,
+        "ek:citesPage": 485,
+        "mirror_review": 10291,
+        "ek:nextPage": 61,
+        "ek:previousPage": 48,
+        "empty_anchor": 25,
+        "toc_review": 936,
+        "ek:correspondsTo": 18
+      },
+      "new_facts": {
+        "ek:linksTo": 16085,
+        "ek:citesPage": 460,
+        "ek:cites": 289,
+        "ek:nextPage": 61,
+        "ek:previousPage": 48,
+        "ek:correspondsTo": 1
+      },
+      "errors": []
+    }
+  },
+  "verification": {
+    "evidence_checked": 108901,
+    "by_kind": {
+      "exact:OK": 9035,
+      "html:link:OK": 20385,
+      "metadata:headings:OK": 1716,
+      "metadata:title:OK": 13241,
+      "url:OK": 64524
+    },
+    "not_found": 0
+  },
+  "pytest": {
+    "passed": 12,
+    "skipped": 1,
+    "skip_reason": "RDF visualization fixture not built"
+  },
+  "api_requests": 0
+}
