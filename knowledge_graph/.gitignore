@@ -18,11 +18,6 @@ __pycache__/
 .pytest_cache/
 
 # Local data
-/data/**
-!/data/all/
-!/data/merged_round_1/
-!/data/all/.gitkeep
-!/data/merged_round_1/.gitkeep
 
 # Generated outputs
 /outputs/
@@ -42,3 +37,12 @@ Thumbs.db
 /README.md
 /.env.example
 
+
+
+# Local data - keep documentation only
+/data/**
+!/data/README.md
+!/data/all/
+!/data/all/README.md
+!/data/merged_round_1/
+!/data/merged_round_1/README.md
