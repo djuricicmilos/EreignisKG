@@ -33,3 +33,7 @@ Thumbs.db
 # Local backups
 /outputs_worker0_backup/
 /raw/
+
+# Local documentation and configuration example
+/README.md
+/.env.example
