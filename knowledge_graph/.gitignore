@@ -1,4 +1,4 @@
-# API keys and local configuration
+﻿# API keys and local configuration
 .env
 .env.*
 !.env.example
@@ -18,7 +18,11 @@ __pycache__/
 .pytest_cache/
 
 # Local data
-/data/
+/data/**
+!/data/all/
+!/data/merged_round_1/
+!/data/all/.gitkeep
+!/data/merged_round_1/.gitkeep
 
 # Generated outputs
 /outputs/
@@ -37,3 +41,4 @@ Thumbs.db
 # Local documentation and configuration example
 /README.md
 /.env.example
+
