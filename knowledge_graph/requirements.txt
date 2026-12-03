@@ -1,7 +1,0 @@
-anthropic>=2.0        # Claude API (Messages + Message Batches, structured outputs)
-python-dotenv>=1.0    # čitanje ANTHROPIC_API_KEY iz .env fajla
-rdflib>=7.0           # sledeći korak: izgradnja RDF grafa (Turtle)
-pyvis>=0.3            # sledeći korak: interaktivna vizuelizacija
-pytest>=8.0           # testovi
-
-beautifulsoup4>=4.12  # analiza originalnih HTML hiperlinkova
