@@ -1,0 +1,22 @@
+[
+  {
+    "q": "Kako se Ereignis prevodi na engleski i ko je koje rešenje uveo?",
+    "relevant": [],
+    "napomena": "Popuni relevant URL-ovima stranica na kojima se prevod zaista navodi. Proveri ih upitom queries/01_prevodi_ereignis.rq."
+  },
+  {
+    "q": "Koja je razlika između Sein i Seyn?",
+    "relevant": [],
+    "napomena": "Testira da li retrieval čuva razliku izvornih izraza; vidi queries/05_razlikovanja_izraza.rq."
+  },
+  {
+    "q": "Koja dela sadrži GA 65 i ko ih je preveo?",
+    "relevant": [],
+    "napomena": "Bibliografski sloj; vidi queries/02_tom_i_prevodi.rq."
+  },
+  {
+    "q": "Na kojim stranicama se razmatra Gelassenheit?",
+    "relevant": [],
+    "napomena": "ek:discussesConcept."
+  }
+]
