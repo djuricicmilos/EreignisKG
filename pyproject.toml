@@ -16,3 +16,12 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[dependency-groups]
+graphrag = [
+    "numpy>=2.5.5",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "sentence-transformers>=3.0",
+    "sparqlwrapper>=2.0.0",
+]

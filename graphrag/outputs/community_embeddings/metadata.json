@@ -1,0 +1,1753 @@
+{
+  "index_version": 1,
+  "model": "BAAI/bge-m3",
+  "device": "cpu",
+  "dimensions": 1024,
+  "dtype": "float32",
+  "normalized": true,
+  "max_seq_length": 8192,
+  "num_reports": 289,
+  "reports_sha256": "403ad4db8aadb22404f604f2dcdb25f7ed2a3ef64a6ccdc7e363bc83e4a2d391",
+  "text_fields": [
+    "title",
+    "summary",
+    "findings.summary",
+    "findings.explanation"
+  ],
+  "reports": [
+    {
+      "id": "coarse-0",
+      "title": "Seinsgeschichte and the Event of Being: Ereignis, Seyn, and the Overcoming of Metaphysics",
+      "level": "coarse",
+      "token_count": 832
+    },
+    {
+      "id": "coarse-1",
+      "title": "Ἀλήθεια, Φύσις, and Οὐσία: Unconcealment and Presencing (Anwesenheit) in Heidegger's Reading of Greek Being",
+      "level": "coarse",
+      "token_count": 849
+    },
+    {
+      "id": "coarse-10",
+      "title": "Essentia and Existentia: Was-sein / Dass-sein, Wirklichkeit, and the Question τί ἐστιν",
+      "level": "coarse",
+      "token_count": 970
+    },
+    {
+      "id": "coarse-100",
+      "title": "Draußensein and the Greek ἔξω: Being-Outside as Ecstatic Transcendence",
+      "level": "coarse",
+      "token_count": 528
+    },
+    {
+      "id": "coarse-101",
+      "title": "Auf-etwas-aus-sein: Being-out-for-something as the Directedness of Care (Sorge) and Drive",
+      "level": "coarse",
+      "token_count": 636
+    },
+    {
+      "id": "coarse-102",
+      "title": "Zu-Ende-sein and the Extremity of Actualization (Verwirklichendes, das Äußerste)",
+      "level": "coarse",
+      "token_count": 538
+    },
+    {
+      "id": "coarse-103",
+      "title": "The Inaugural Question of Being: 'Is it among beings or non-beings?' and 'What is its nature?' (πότερον τῶν ὄντων / τίς ἡ φύσις)",
+      "level": "coarse",
+      "token_count": 623
+    },
+    {
+      "id": "coarse-104",
+      "title": "Vorstellen and Gelassenheit: From Representational Thinking to Releasement (über- und eingehen)",
+      "level": "coarse",
+      "token_count": 526
+    },
+    {
+      "id": "coarse-105",
+      "title": "Χάος and Umrißlosigkeit: The Gaping and the Unbounded",
+      "level": "coarse",
+      "token_count": 533
+    },
+    {
+      "id": "coarse-106",
+      "title": "Vorläufigkeit and the Schritt zurück: Provisionality as Method",
+      "level": "coarse",
+      "token_count": 492
+    },
+    {
+      "id": "coarse-11",
+      "title": "Ge-stell and the Stellen-family: Technological Enframing, Bestand, and the Question of Bringing-forth (Her-vor-bringen)",
+      "level": "coarse",
+      "token_count": 826
+    },
+    {
+      "id": "coarse-12",
+      "title": "Philosophie, Wissenschaft, and Weltanschauung: Haltung, Subjectum, and the Objectifying Self-Securing of Spirit",
+      "level": "coarse",
+      "token_count": 907
+    },
+    {
+      "id": "coarse-13",
+      "title": "Animal Benommenheit, Weltarmut and the Determination of Wesen: Organism, Behavior and Human Verhalten",
+      "level": "coarse",
+      "token_count": 871
+    },
+    {
+      "id": "coarse-14",
+      "title": "Continuum, Number, and the Now: Aristotelian συνεχές, ἀριθμός, and στιγμή in the Physics of Time and Magnitude",
+      "level": "coarse",
+      "token_count": 831
+    },
+    {
+      "id": "coarse-15",
+      "title": "Zugang and Anweisung: Modes of Approach, Guidance, and Self-Evident Givenness (from ἀγχιβασίη to Leibnizian cognitio)",
+      "level": "coarse",
+      "token_count": 985
+    },
+    {
+      "id": "coarse-16",
+      "title": "Transcendentalia and Veritas in Scholastic Ontology: Aquinas's De veritate, ens–verum–unum–aliquid, and the Cartesian Turn (res cogitans)",
+      "level": "coarse",
+      "token_count": 852
+    },
+    {
+      "id": "coarse-17",
+      "title": "Offenheit, Erschlossenheit and Attunement to Beings as a Whole: Truth as Openness, Listening, and Errancy",
+      "level": "coarse",
+      "token_count": 922
+    },
+    {
+      "id": "coarse-18",
+      "title": "Origin, Manifold Meanings of Being, and Understanding as Letting-Be-Seen (Herkunft, τὸ ὄν λέγεται πολλαχῶς, Sehenlassen)",
+      "level": "coarse",
+      "token_count": 889
+    },
+    {
+      "id": "coarse-19",
+      "title": "Bauen, Wohnen, Frieden: Dwelling (Buan, In-sein) and the Open (das Freie) versus Animality (Tierheit)",
+      "level": "coarse",
+      "token_count": 839
+    },
+    {
+      "id": "coarse-2",
+      "title": "Existential Analytic of Dasein: Sorge, Befindlichkeit, and Zeitlichkeit in Being and Time",
+      "level": "coarse",
+      "token_count": 737
+    },
+    {
+      "id": "coarse-20",
+      "title": "Sprache als Gespräch, Spiel und Spur: Das Sprechen der Sprache, Freude (χάρις) and Bodenständigkeit",
+      "level": "coarse",
+      "token_count": 841
+    },
+    {
+      "id": "coarse-21",
+      "title": "Imperium and Iubere: Command, Obedience, and the Divided Heart (Augustine and Heidegger's Reading of Roman Command)",
+      "level": "coarse",
+      "token_count": 984
+    },
+    {
+      "id": "coarse-22",
+      "title": "Drang, Gehen und das Lebendige: Streben, Gang und Unscheinbarkeit in Heideggers Auslegung des Lebens",
+      "level": "coarse",
+      "token_count": 1002
+    },
+    {
+      "id": "coarse-23",
+      "title": "Grundbegriffe, Sachgebiet und Vorgriff: Konzeptbildung, Krisis und der Einfall (εὐστοχία, μεταφορά)",
+      "level": "coarse",
+      "token_count": 857
+    },
+    {
+      "id": "coarse-24",
+      "title": "Überlieferung and Vollendung: Tradition, Retrieval (Wiederholen) and the Refusal of the Handed-Down",
+      "level": "coarse",
+      "token_count": 869
+    },
+    {
+      "id": "coarse-25",
+      "title": "The Schwarze Hefte as Textual Corpus: Machination, Type/Gestalt, and the Seinsgeschichtliche Antisemitism of 'Weltjudentum' (a mixed cluster)",
+      "level": "coarse",
+      "token_count": 877
+    },
+    {
+      "id": "coarse-26",
+      "title": "Gegen-/Vor- Prepositional Thinking: Entgegenkommen, Vordenken, and the Open Region (die freie Weite) of Return (νόστος)",
+      "level": "coarse",
+      "token_count": 737
+    },
+    {
+      "id": "coarse-27",
+      "title": "Deinon and the Polis: Hubris, Ate, and Inheritance (Erbe) of the Pindaric-Sophoclean Human",
+      "level": "coarse",
+      "token_count": 854
+    },
+    {
+      "id": "coarse-28",
+      "title": "Schein, Erscheinen, and Anzeigen: the semantics of showing and appearing (zeigen / scheinen / Erscheinung)",
+      "level": "coarse",
+      "token_count": 694
+    },
+    {
+      "id": "coarse-29",
+      "title": "The Sun Analogy and the Idea of the Good: Sensible/Intelligible Mediation (ἥλιος, νοητόν, ἰδέα τοῦ ἀγαθοῦ) with Heraclitean Cosmic Measures",
+      "level": "coarse",
+      "token_count": 865
+    },
+    {
+      "id": "coarse-3",
+      "title": "Aristotelian Modes of Aletheuein: τέχνη, φρόνησις, σοφία and the Structure of Practical and Theoretical Knowing",
+      "level": "coarse",
+      "token_count": 1066
+    },
+    {
+      "id": "coarse-30",
+      "title": "Science as Uprooted Insein: Zeitmessung, Entwurzelung der Natur, and the Besorgen of Time",
+      "level": "coarse",
+      "token_count": 752
+    },
+    {
+      "id": "coarse-31",
+      "title": "Gewesenheit, Zukunft, and the Einfall: Temporality as Having-Been and Coming-toward in Thought",
+      "level": "coarse",
+      "token_count": 663
+    },
+    {
+      "id": "coarse-32",
+      "title": "Sense-Perception and Self-Relation (ὄψις, ἅπτεται ἑαυτῷ) alongside Scholastic Actuality and Infinity (in actu, finitum/infinitum): a composite cluster",
+      "level": "coarse",
+      "token_count": 818
+    },
+    {
+      "id": "coarse-33",
+      "title": "Umweltliche Begegnung und das Mitbegegnen der Anderen: Besorgen, Bedeutsamkeit und Ent-weltlichung (Sein und Zeit §§ 15–26 / Frühe Freiburger Vorlesungen)",
+      "level": "coarse",
+      "token_count": 745
+    },
+    {
+      "id": "coarse-34",
+      "title": "Saving and Measure: σῴζειν, the Phenomena, and the River of Λήθη",
+      "level": "coarse",
+      "token_count": 610
+    },
+    {
+      "id": "coarse-35",
+      "title": "Technik as Instrumentum and Einrichtung: The Instrumental-Anthropological Conception and Its Challenging-Setting Overcoming",
+      "level": "coarse",
+      "token_count": 585
+    },
+    {
+      "id": "coarse-36",
+      "title": "Augustinian Fear (timor servilis / timor castus) and Love: Metus, Contritio, and the Question of What Is to Be Loved",
+      "level": "coarse",
+      "token_count": 630
+    },
+    {
+      "id": "coarse-37",
+      "title": "Sophistic Hunting and Acquisition: τέχνη κτητική, θηρευτική, and the Definitional Diairesis of the Sophist (Plato's Sophist)",
+      "level": "coarse",
+      "token_count": 734
+    },
+    {
+      "id": "coarse-38",
+      "title": "The Genuine Philosopher (ὄντως φιλόσοφος) and the Many: Seeing from Above in the Sophist's Prologue",
+      "level": "coarse",
+      "token_count": 639
+    },
+    {
+      "id": "coarse-39",
+      "title": "Das Schickliche und das Unmögliche: τὸ πρέπον, τἀμήχανα and the Limit of Human Pursuit",
+      "level": "coarse",
+      "token_count": 706
+    },
+    {
+      "id": "coarse-4",
+      "title": "Λόγος as Gathering-Saying and Its Fate as Assertion, Reason, and Logic (λέγειν, νοεῖν, ζῷον λόγον ἔχον → animal rationale)",
+      "level": "coarse",
+      "token_count": 990
+    },
+    {
+      "id": "coarse-40",
+      "title": "Dynamis as Being-Capable: δύναμει ὄν and the Aristotelian Analysis of Potentiality (Metaphysics Θ)",
+      "level": "coarse",
+      "token_count": 681
+    },
+    {
+      "id": "coarse-41",
+      "title": "Auslegen as Auseinanderlegen: Interpretation as Laying-Out and the Spanned Duration (Dauern, Spanne)",
+      "level": "coarse",
+      "token_count": 586
+    },
+    {
+      "id": "coarse-42",
+      "title": "Trinken and Its Family: The German Lexicon of Drinking (Trank, Getränk, Trunk, saufen, Tränken)",
+      "level": "coarse",
+      "token_count": 624
+    },
+    {
+      "id": "coarse-43",
+      "title": "Circular Demonstration and Petitio Principii: Epagoge and the Problem of the Arche",
+      "level": "coarse",
+      "token_count": 712
+    },
+    {
+      "id": "coarse-44",
+      "title": "Brauchen and Bedürfen: Need, Usage, and the Claim of Being on the Path from Phenomenology to Seinsdenken",
+      "level": "coarse",
+      "token_count": 709
+    },
+    {
+      "id": "coarse-45",
+      "title": "Rede and Sichaussprechen: The Disclosive Structure of Discourse in Being and Time (Mitbefindlichkeit, das Beredete, Worüber der Rede)",
+      "level": "coarse",
+      "token_count": 566
+    },
+    {
+      "id": "coarse-46",
+      "title": "Ent-fernung and Remoteness: The Worldly Spatiality of Dasein (Entfernen, Ferne, Abgeschiedenheit)",
+      "level": "coarse",
+      "token_count": 582
+    },
+    {
+      "id": "coarse-47",
+      "title": "Verwahrung and Hüten: Guardianship, Safekeeping and the Sheltering of Truth (Wächter, Hüter, φύλαξ)",
+      "level": "coarse",
+      "token_count": 593
+    },
+    {
+      "id": "coarse-48",
+      "title": "An-fang as Self-Gathering Beginning: Sich-auf-fangen and Er-einigung",
+      "level": "coarse",
+      "token_count": 703
+    },
+    {
+      "id": "coarse-49",
+      "title": "Der Feldweg as Path of Thinking: Erfahrung des Denkens and the Zwischenfeld",
+      "level": "coarse",
+      "token_count": 516
+    },
+    {
+      "id": "coarse-5",
+      "title": "Sein as Anwesen: The Question of Being, Presence, Time, and Ground (Sein, Anwesen, Zeit, Grund, Es gibt)",
+      "level": "coarse",
+      "token_count": 826
+    },
+    {
+      "id": "coarse-50",
+      "title": "Leiblichkeit and Orientation: Embodied Existence, Ausgerichtetsein, and Perplexity (Ratlosigkeit)",
+      "level": "coarse",
+      "token_count": 657
+    },
+    {
+      "id": "coarse-51",
+      "title": "Insight (νουνεχής/einsichtig) and the Common Grounding of Motion (Λόγος κινήσεως, ἐντελεχές, πάντων κοινά)",
+      "level": "coarse",
+      "token_count": 641
+    },
+    {
+      "id": "coarse-52",
+      "title": "Bestandsicherung and the Standing-Reserve: Securing Beings as Stock and Finality of the In-Itself",
+      "level": "coarse",
+      "token_count": 709
+    },
+    {
+      "id": "coarse-53",
+      "title": "Fear and Loss of Composure: δέος and kopflos",
+      "level": "coarse",
+      "token_count": 546
+    },
+    {
+      "id": "coarse-54",
+      "title": "Anfang, Ereignis and Zerstörung: Beginning, Destruction, and Perishing (ἀπόλλυσθαι)",
+      "level": "coarse",
+      "token_count": 692
+    },
+    {
+      "id": "coarse-55",
+      "title": "Gegeneinander and Begegnung: Opposition and Encounter as Strife-Structure (Gegensatz, Widersetzen, einrücken)",
+      "level": "coarse",
+      "token_count": 586
+    },
+    {
+      "id": "coarse-56",
+      "title": "Zug, Hinkehr, and Beziehen: The Self-Directed Pull of Relation (vor es selbst / vor ihm selbst)",
+      "level": "coarse",
+      "token_count": 561
+    },
+    {
+      "id": "coarse-57",
+      "title": "Sein und Seiendes: The Ontological Difference and Its Greek Provenance (φύσις, Seyn, Gebrauch)",
+      "level": "coarse",
+      "token_count": 772
+    },
+    {
+      "id": "coarse-58",
+      "title": "Topology of Being: Ortschaft, Ort, and τόπος",
+      "level": "coarse",
+      "token_count": 621
+    },
+    {
+      "id": "coarse-59",
+      "title": "Worin and Wobei: The Relational 'Wherein' and 'Whereat' of Involvement, Tied to Zeitbestimmtheit",
+      "level": "coarse",
+      "token_count": 567
+    },
+    {
+      "id": "coarse-6",
+      "title": "Wahrheit as Richtigkeit (adaequatio/ὁμοίωσις) and its Overcoming in the Work of Art (Kunst, Werk, Erde)",
+      "level": "coarse",
+      "token_count": 759
+    },
+    {
+      "id": "coarse-60",
+      "title": "Heißen and Rufen: Calling, Bidding and Invocation (Anrufen)",
+      "level": "coarse",
+      "token_count": 506
+    },
+    {
+      "id": "coarse-61",
+      "title": "Das Seiende als Seiendes: the guiding object of metaphysical inquiry (ὂν ᾗ ὄν)",
+      "level": "coarse",
+      "token_count": 515
+    },
+    {
+      "id": "coarse-62",
+      "title": "Withdrawal (Zug des Entziehens) and the Unwritten Teaching: Thinking, Doctrine, and Literature",
+      "level": "coarse",
+      "token_count": 637
+    },
+    {
+      "id": "coarse-63",
+      "title": "Öffentlichkeit and the Leveling of Dasein's Access to Things (zu den Sachen vs. Öffentlichkeit)",
+      "level": "coarse",
+      "token_count": 545
+    },
+    {
+      "id": "coarse-64",
+      "title": "Heraclitus' Withdrawal from the Polis: Play (ἀστράγαλος) versus Political Life (πολιτεύεσθαι)",
+      "level": "coarse",
+      "token_count": 659
+    },
+    {
+      "id": "coarse-65",
+      "title": "Wiederholung (Retrieval/Repetition) as Wieder-holen: The Hyphenated Fetching-Back",
+      "level": "coarse",
+      "token_count": 584
+    },
+    {
+      "id": "coarse-66",
+      "title": "Prima philosophia and Sapientia: The Latin Scholastic-Humanist Architecture of Metaphysics and Prudence",
+      "level": "coarse",
+      "token_count": 582
+    },
+    {
+      "id": "coarse-67",
+      "title": "Unheimlichkeit and Displacement: The Strange (fremd, ἄτοπος, unheimlich) and Going-Under (Untergehen)",
+      "level": "coarse",
+      "token_count": 769
+    },
+    {
+      "id": "coarse-68",
+      "title": "Weight and Sight: The Light/Heavy (leicht/schwer) Opposition and the Seeing-Idioms (ansehen/absehen)",
+      "level": "coarse",
+      "token_count": 547
+    },
+    {
+      "id": "coarse-69",
+      "title": "Distance-Senses and Being-with in a Shared World: Fernsinne, Vorkommen, and Mit-da",
+      "level": "coarse",
+      "token_count": 695
+    },
+    {
+      "id": "coarse-7",
+      "title": "Dike, Fug, and the Uncanny: Jointure, Un-joint, and Whiling in the Anaximander Fragment and Antigone Readings",
+      "level": "coarse",
+      "token_count": 1047
+    },
+    {
+      "id": "coarse-70",
+      "title": "Angst as Understanding Befindlichkeit: The Rarity of 'Authentic' Anxiety and Its Physiological Conditioning",
+      "level": "coarse",
+      "token_count": 631
+    },
+    {
+      "id": "coarse-71",
+      "title": "Raum-einnehmen: Occupying Space and Taking-up (auffassen) as Modes of Spatial Presence",
+      "level": "coarse",
+      "token_count": 515
+    },
+    {
+      "id": "coarse-72",
+      "title": "The As-Structure (Als-Struktur), Bewandtnisganzheit, and the Letting-See of Beings",
+      "level": "coarse",
+      "token_count": 559
+    },
+    {
+      "id": "coarse-73",
+      "title": "Walten and Anwesen: The Verbal Essencing of Presence (Wesen as west) and the Staatswesen",
+      "level": "coarse",
+      "token_count": 550
+    },
+    {
+      "id": "coarse-74",
+      "title": "Benommenheit and Temporal Poise: Being-Taken, Being-on-the-Verge, and Withdrawal (benommen, auf dem Sprung, zukünftiges, zurückgenommen)",
+      "level": "coarse",
+      "token_count": 730
+    },
+    {
+      "id": "coarse-75",
+      "title": "Hinblick and Hinblickname: the structure of directed regard, with a possible link to the Ästhesiologie der Sinne",
+      "level": "coarse",
+      "token_count": 615
+    },
+    {
+      "id": "coarse-76",
+      "title": "Οὐσία and the Calculative-Contemplative Examination of Being-toward-one-another (σκοπεῖσθαι, ἀναλογίζεσθαι, Zueinander-sein)",
+      "level": "coarse",
+      "token_count": 715
+    },
+    {
+      "id": "coarse-77",
+      "title": "Entwicklung, Aufeinanderfolge and Fort-schritt: Sequential-Progressive Models of Time and Becoming",
+      "level": "coarse",
+      "token_count": 556
+    },
+    {
+      "id": "coarse-78",
+      "title": "Bestimmen, Nichtigen, and Überdruß: Determination and Attunement in the Nihilating of Beings",
+      "level": "coarse",
+      "token_count": 575
+    },
+    {
+      "id": "coarse-79",
+      "title": "Enden and Vollenden: Ending, Completion, and the Outstanding (Aussenstehendes) in the Analytic of Death",
+      "level": "coarse",
+      "token_count": 576
+    },
+    {
+      "id": "coarse-8",
+      "title": "Das Ding: Thinghood, the Fourfold (Geviert), and the Metaphysics of Object, Cause, and Reality",
+      "level": "coarse",
+      "token_count": 855
+    },
+    {
+      "id": "coarse-80",
+      "title": "Nichtend-abweisende Verwahrung: das Überantworten im Dunkel",
+      "level": "coarse",
+      "token_count": 648
+    },
+    {
+      "id": "coarse-81",
+      "title": "Das Mögliche: Möglichkeit as a Variant-Cluster around 'möglich'",
+      "level": "coarse",
+      "token_count": 524
+    },
+    {
+      "id": "coarse-82",
+      "title": "Actus purus and Immaterialitas: Scholastic Onto-theology and the Gottesbeweise",
+      "level": "coarse",
+      "token_count": 544
+    },
+    {
+      "id": "coarse-83",
+      "title": "Heraclitean Fragments on Non-Comprehension of the Logos: Dogs, Donkeys, and Smoke",
+      "level": "coarse",
+      "token_count": 623
+    },
+    {
+      "id": "coarse-84",
+      "title": "Führer, Zucht, and the Denkerisch: Leadership, Discipline, and Shared Suffering in Heidegger's Political-Pedagogical Vocabulary",
+      "level": "coarse",
+      "token_count": 645
+    },
+    {
+      "id": "coarse-85",
+      "title": "Verfallen as Absorption in the 'World' and Not-Being-Itself (Aufgehen bei ..., Nicht-es-selbst-sein)",
+      "level": "coarse",
+      "token_count": 623
+    },
+    {
+      "id": "coarse-86",
+      "title": "Verschuldung, Mangelhaftigkeit and the Grounding Relation: Guilt as Lack and Ground",
+      "level": "coarse",
+      "token_count": 571
+    },
+    {
+      "id": "coarse-87",
+      "title": "Bewandtnis and Freigabe: Referential Involvement, Detrimentality, and Indication in the Handy World",
+      "level": "coarse",
+      "token_count": 579
+    },
+    {
+      "id": "coarse-88",
+      "title": "Ermöglichung and Entwurf: The Enabling Structure of Possibility (ermöglicht, das Entworfene, vermag)",
+      "level": "coarse",
+      "token_count": 602
+    },
+    {
+      "id": "coarse-89",
+      "title": "Innestehen and the Cleared Open: Ek-sistence in the Space of Lichtung (Gelichtetheit, eingeräumter Raum)",
+      "level": "coarse",
+      "token_count": 536
+    },
+    {
+      "id": "coarse-9",
+      "title": "Heraclitean ἕν–πάντα–πῦρ and the Grundstimmungen of Distress: Cosmic Gathering and Factical Life-Intensity",
+      "level": "coarse",
+      "token_count": 842
+    },
+    {
+      "id": "coarse-90",
+      "title": "Verwesung / Ver-wesung: Decay of Essence and the Verbal Wesen",
+      "level": "coarse",
+      "token_count": 544
+    },
+    {
+      "id": "coarse-91",
+      "title": "Hermeneutic Situation: Blickstand, Blickbahn, Blickhabe and the Auslegungssituation",
+      "level": "coarse",
+      "token_count": 603
+    },
+    {
+      "id": "coarse-92",
+      "title": "Zerstreutheit and Erledigen: Dispersal and Settling-Matters in the Pre-scientific Everyday",
+      "level": "coarse",
+      "token_count": 537
+    },
+    {
+      "id": "coarse-93",
+      "title": "Herbergen and Obhut: Sheltering and Guardianship, with a Pastoral-Etymological Aside (berbix, brebis)",
+      "level": "coarse",
+      "token_count": 524
+    },
+    {
+      "id": "coarse-94",
+      "title": "Ereignis and the Primordially Ancient (Das Ereignis ereignet / Uralte)",
+      "level": "coarse",
+      "token_count": 628
+    },
+    {
+      "id": "coarse-95",
+      "title": "Unidentifiable Cluster: No Concepts Supplied",
+      "level": "coarse",
+      "token_count": 351
+    },
+    {
+      "id": "coarse-96",
+      "title": "Moment and \"in einem Moment\": the Instant versus the Structural Moment",
+      "level": "coarse",
+      "token_count": 406
+    },
+    {
+      "id": "coarse-97",
+      "title": "Axiomata: From Greek ἀξιώματα to Demonstrative First Principles and Newtonian Laws of Motion",
+      "level": "coarse",
+      "token_count": 735
+    },
+    {
+      "id": "coarse-98",
+      "title": "Entzweiung and zer-reissen: Rupture, Sundering, and the Tearing Apart of Unity",
+      "level": "coarse",
+      "token_count": 489
+    },
+    {
+      "id": "coarse-99",
+      "title": "Zu-kommen and zu-künftig: Coming-toward as the Temporal Structure of Futurity",
+      "level": "coarse",
+      "token_count": 546
+    },
+    {
+      "id": "fine-0",
+      "title": "Λόγος as Gathering, Saying and Showing: Heraclitean Logos and Aristotelian Apophansis",
+      "level": "fine",
+      "token_count": 874
+    },
+    {
+      "id": "fine-1",
+      "title": "Aletheia and the Dianoetic Virtues: ἀληθεύειν, σοφία, φρόνησις, and the Hierarchy of Knowing (Heidegger's Aristotle, Nic. Eth. VI and Met. A)",
+      "level": "fine",
+      "token_count": 1020
+    },
+    {
+      "id": "fine-10",
+      "title": "Τέχνη and Φύσις: Aristotelian Causality, Production (ποίησις), and Knowing in Heidegger's Reading of Physics B.1 and Metaphysics A.1",
+      "level": "fine",
+      "token_count": 1009
+    },
+    {
+      "id": "fine-100",
+      "title": "Da-sein, Zukünftigkeit and the Worlding of Meaning: Temporal-Spatial Disclosure (Da, zu-kommen, welten) with a Scholastic Modistic Strand",
+      "level": "fine",
+      "token_count": 925
+    },
+    {
+      "id": "fine-101",
+      "title": "Subjectivity and Representation: Vor-stellen, subiectum, and the Modern Onto-theo-ego-logical Constitution of Objectivity",
+      "level": "fine",
+      "token_count": 981
+    },
+    {
+      "id": "fine-102",
+      "title": "Metaphysics as Meta-physica: The Naming of πρώτη φιλοσοφία and the Question of μετά, Method, and Fitting Pursuit",
+      "level": "fine",
+      "token_count": 906
+    },
+    {
+      "id": "fine-103",
+      "title": "Grundbegriffe, Sachgebiet and Homonymy: The Multiplicity of Being's Meaning and the Foundational Crisis of Sciences",
+      "level": "fine",
+      "token_count": 907
+    },
+    {
+      "id": "fine-104",
+      "title": "Offenheit, Stimmung und Richtigkeit: Das Offene und die Stimme (Stimmen/Bestimmen) in Heideggers Wahrheitsdenken",
+      "level": "fine",
+      "token_count": 850
+    },
+    {
+      "id": "fine-105",
+      "title": "Freiheit, Bindung und System: Heidegger's Schelling-Freiheitsschrift and the Seynsfrage",
+      "level": "fine",
+      "token_count": 805
+    },
+    {
+      "id": "fine-106",
+      "title": "Verwüstung and Seinsverlassenheit: Devastation, Abandonment, and the Ek-static Counter-movements of Entrückung and Ruhe",
+      "level": "fine",
+      "token_count": 820
+    },
+    {
+      "id": "fine-107",
+      "title": "Erwartung, Einlaß und das Unvordenkliche: Das Menschenwesen im Entgegenwarten der Zuwendung des Seins",
+      "level": "fine",
+      "token_count": 750
+    },
+    {
+      "id": "fine-108",
+      "title": "Selbstheit and Selbstbesinnung: Self-Assertion, Subjectivity, and the Zu-eignung of Being",
+      "level": "fine",
+      "token_count": 919
+    },
+    {
+      "id": "fine-109",
+      "title": "Causality and Responsibility: From aition and Verschulden to causa and Ursache (the Four Causes)",
+      "level": "fine",
+      "token_count": 780
+    },
+    {
+      "id": "fine-11",
+      "title": "Ding, Geviert, and Gegenstand: The Thing, the Fourfold, and the Work of Art",
+      "level": "fine",
+      "token_count": 844
+    },
+    {
+      "id": "fine-110",
+      "title": "Seele, Subjekt und Ich: Wachstafel-Gleichnis (κήρινον ἐκμαγεῖον) und die Genealogie des Subjektbegriffs",
+      "level": "fine",
+      "token_count": 840
+    },
+    {
+      "id": "fine-111",
+      "title": "Not and Notwendigkeit: The Necessity (Not) of Art and the Distress of Seinsvergessenheit",
+      "level": "fine",
+      "token_count": 794
+    },
+    {
+      "id": "fine-112",
+      "title": "Schritt zurück and Gelassenheit: Reflexive Self-Understanding of Thinking on the Holzwege",
+      "level": "fine",
+      "token_count": 706
+    },
+    {
+      "id": "fine-113",
+      "title": "Das Beiläufige: συμβεβηκός, Accidens, and the Problem of Being-Sense (Seinssinn) in Predication",
+      "level": "fine",
+      "token_count": 817
+    },
+    {
+      "id": "fine-114",
+      "title": "Nichten, Verwinden, and the Ground of Negation: Heidegger between German Idealism (Fichte/Schelling) and the Overcoming of Metaphysics",
+      "level": "fine",
+      "token_count": 787
+    },
+    {
+      "id": "fine-115",
+      "title": "Time, the Now, and Being-in-Time: Aristotelian χρόνος and Heidegger's Temporalität des Seins",
+      "level": "fine",
+      "token_count": 876
+    },
+    {
+      "id": "fine-116",
+      "title": "Thaumazein and Its Attunements: Wonder, Awe-Shyness (Scheu/αἰδώς), Self-Restraint (Ansichhalten/ἐποχή) and Forgetting/Concealment",
+      "level": "fine",
+      "token_count": 881
+    },
+    {
+      "id": "fine-117",
+      "title": "Δοκεῖν and Begreifen: Seeming, Opinion, and the Grasping of Appearance",
+      "level": "fine",
+      "token_count": 784
+    },
+    {
+      "id": "fine-118",
+      "title": "Bedrängnis and Grundstimmungen: Factical Life, Early Christian Distress (θλίψις), and Heraclitean Tension (παλίντροπος ἁρμονίη)",
+      "level": "fine",
+      "token_count": 896
+    },
+    {
+      "id": "fine-119",
+      "title": "Humanism, Ek-sistenz, and the Substance-Metaphysics of the Human Essence (Wesen des Menschen)",
+      "level": "fine",
+      "token_count": 771
+    },
+    {
+      "id": "fine-12",
+      "title": "Οὐσία and the Manifold Senses of Being (τὸ ὂν λέγεται πολλαχῶς): Substance, Categories, and Hypokeimenon",
+      "level": "fine",
+      "token_count": 959
+    },
+    {
+      "id": "fine-120",
+      "title": "The Schwarze Hefte as Textual Corpus and the Seinsgeschichtliche Framing of 'das Jüdische' (Weltjudentum, Machinalisierung, Gestalt/Typus)",
+      "level": "fine",
+      "token_count": 917
+    },
+    {
+      "id": "fine-121",
+      "title": "Berechnung, Bestandsicherung und the Kantian Schematism: Calculative Securing versus the Forgetting of Seyn",
+      "level": "fine",
+      "token_count": 801
+    },
+    {
+      "id": "fine-122",
+      "title": "Alētheia as Disclosure: δηλοῦν, Entdecktheit, and the Being-Character of Dasein (Zu-sein)",
+      "level": "fine",
+      "token_count": 779
+    },
+    {
+      "id": "fine-123",
+      "title": "Transzendenz, Weltentwurf und das Wesen des Grundes: Dasein's Überstieg and Its Greek Retrievals",
+      "level": "fine",
+      "token_count": 813
+    },
+    {
+      "id": "fine-124",
+      "title": "Seinsgeschichte versus Heilsgeschichte: Anfang, Geschick, and the Black Notebooks' Politics of Geist and 'Deutschheit'",
+      "level": "fine",
+      "token_count": 1036
+    },
+    {
+      "id": "fine-125",
+      "title": "Fore-structure of Interpretation and the Self-Securing Movement of Factical Life (Vorhabe, Vorsicht, Vorgriff; Ruinanz, Sorgen, Zweideutigkeit)",
+      "level": "fine",
+      "token_count": 813
+    },
+    {
+      "id": "fine-126",
+      "title": "Transcendental Determinations of Being: Unum, Aliquid, and the Soul's Convenientia with All Beings (Scholastic Transcendentalia in Heidegger's Reading)",
+      "level": "fine",
+      "token_count": 913
+    },
+    {
+      "id": "fine-127",
+      "title": "The Reality Problem: Realism, Idealism and Consciousness-Immanence (Realitätsproblem, Bewußtsein, Seinsbegriff)",
+      "level": "fine",
+      "token_count": 875
+    },
+    {
+      "id": "fine-128",
+      "title": "Aporia, Wonder (θαυμάζειν), and the Grounding of Knowing: ἐπίστασθαι, ἐπιστήμη and Axiomatic Beginnings",
+      "level": "fine",
+      "token_count": 874
+    },
+    {
+      "id": "fine-129",
+      "title": "Entbergen, Her-vor-bringen and the Fourfold Aitia: Technē, Poiēsis and Herausforderung",
+      "level": "fine",
+      "token_count": 788
+    },
+    {
+      "id": "fine-13",
+      "title": "Ereignis and the eigen-family: appropriation, propriety, and the saying of Being (with a political-technological shadow)",
+      "level": "fine",
+      "token_count": 909
+    },
+    {
+      "id": "fine-130",
+      "title": "Nomos, Zuteilung and the Wounded Geschlecht: Distribution, Steering and Discord in Heidegger's Heraclitus and Trakl Readings",
+      "level": "fine",
+      "token_count": 744
+    },
+    {
+      "id": "fine-131",
+      "title": "Übergang and Untergang: The Overcoming of the Human (Übermensch) and the Transitional Ground of Dasein",
+      "level": "fine",
+      "token_count": 877
+    },
+    {
+      "id": "fine-132",
+      "title": "Pleasure, Pain and the Conditions of Appearance: ἡδονή, κατάστασις and the Two Lives (with an evidential-sign sub-theme)",
+      "level": "fine",
+      "token_count": 900
+    },
+    {
+      "id": "fine-133",
+      "title": "Augustinian Cura, Delectatio, and the Direction of the Heart (Cor) in the Enarrationes in Psalmos and Confessions",
+      "level": "fine",
+      "token_count": 799
+    },
+    {
+      "id": "fine-134",
+      "title": "Wesen der Wissenschaft and the Parousia of the Absolute: Science, Natural Consciousness, and Hegelian Experience",
+      "level": "fine",
+      "token_count": 785
+    },
+    {
+      "id": "fine-135",
+      "title": "Sophistic Purification: Elenchus, Ignorance (ἄγνοια), and the Kathartic Art in Plato's Sophist",
+      "level": "fine",
+      "token_count": 842
+    },
+    {
+      "id": "fine-136",
+      "title": "Τὰ μαθήματα and the Mathematical Projection of Things: From ἀλήθεια as Self-Showing to the Age of the World-Picture",
+      "level": "fine",
+      "token_count": 839
+    },
+    {
+      "id": "fine-137",
+      "title": "Herausfordern and the Festive: Technological Challenging versus Festival, Drinking, and Poetic Commemoration",
+      "level": "fine",
+      "token_count": 695
+    },
+    {
+      "id": "fine-138",
+      "title": "Verweisungsganzheiten: The Referential Totality of Worldly Significance (Verweisung, Zeugganzes, Zusammenhang)",
+      "level": "fine",
+      "token_count": 679
+    },
+    {
+      "id": "fine-139",
+      "title": "Einzigkeit, Alleinheit and Zerstreuung: The Singular and the Dispersed in Seynsgeschichte",
+      "level": "fine",
+      "token_count": 703
+    },
+    {
+      "id": "fine-14",
+      "title": "Wahrheit as Richtigkeit and Adaequatio: The Traditional Correspondence Concept of Truth and Its Unconcealment Ground",
+      "level": "fine",
+      "token_count": 759
+    },
+    {
+      "id": "fine-140",
+      "title": "Weise, Wissen, and the Drawing (Ziehen) of Presencing: Anwesen as Being-Drawn and Shown",
+      "level": "fine",
+      "token_count": 645
+    },
+    {
+      "id": "fine-141",
+      "title": "Φύσει ὄν and θέσει ὄν: Natural Beings, Artifacts, and the Origin of Motion (ἀρχή κινήσεως) in the Hylomorphic Reading of Production",
+      "level": "fine",
+      "token_count": 714
+    },
+    {
+      "id": "fine-142",
+      "title": "The Formal Structure of Questioning (Fragen): Gefragtes, Befragtes, Erfragtes and the Attunement of the Frager",
+      "level": "fine",
+      "token_count": 627
+    },
+    {
+      "id": "fine-143",
+      "title": "Preservation and Sublation: σῴζειν, Aufhebung, and the Saving/Uncovering of Truth (Entdecktheit, Lichtung, Kehre)",
+      "level": "fine",
+      "token_count": 716
+    },
+    {
+      "id": "fine-144",
+      "title": "Subjectum, Weltbild, and the Modern Metaphysics of the Subject (Subjektivismus, Weltanschauung, Humanismus)",
+      "level": "fine",
+      "token_count": 805
+    },
+    {
+      "id": "fine-145",
+      "title": "Worumwillen, Irre, and the Choice between Calculative and Meditative Thinking (rechnendes vs. besinnliches Denken)",
+      "level": "fine",
+      "token_count": 856
+    },
+    {
+      "id": "fine-146",
+      "title": "Endlichkeit und Unendlichkeit: Kantian Finitude, Hegelian Aufhebung, and the Metaphysik des Daseins",
+      "level": "fine",
+      "token_count": 752
+    },
+    {
+      "id": "fine-147",
+      "title": "Künden and Ansprechen: Announcing, Addressing and Making-Known as Modes of Disclosive Saying (Aus-sage, Kundschaft, Ereignis)",
+      "level": "fine",
+      "token_count": 856
+    },
+    {
+      "id": "fine-148",
+      "title": "Λήθη and Unverborgenheit in the Dyein (δύειν) of Setting: Heraclitus' μὴ δῦνόν ποτε and the Unconcealed",
+      "level": "fine",
+      "token_count": 781
+    },
+    {
+      "id": "fine-149",
+      "title": "Ἱστορία as Kunde: Inquiry, Report, and the Gathering of Beings' Appearing",
+      "level": "fine",
+      "token_count": 656
+    },
+    {
+      "id": "fine-15",
+      "title": "Disclosedness (Erschlossenheit) of Dasein: Geworfenheit, Befindlichkeit, Entwurf, Verstehen, Rede",
+      "level": "fine",
+      "token_count": 835
+    },
+    {
+      "id": "fine-150",
+      "title": "Leibnizian Doctrine of Cognition: Clarity, Distinctness, Adequacy and Intuitive Knowledge (cognitio clara/distincta/adaequata/intuitiva)",
+      "level": "fine",
+      "token_count": 776
+    },
+    {
+      "id": "fine-151",
+      "title": "Versagung and the Withdrawing Pull (Zug des Entziehens): Refusal, Renunciation, and the Unwritten Teaching of Thinking",
+      "level": "fine",
+      "token_count": 723
+    },
+    {
+      "id": "fine-152",
+      "title": "The Path from the Better-Known-to-Us to the Better-Known-by-Nature: Physics I.1 and the Confused Whole (συγκεχυμένα, στοιχεῖα)",
+      "level": "fine",
+      "token_count": 840
+    },
+    {
+      "id": "fine-153",
+      "title": "Hinsicht, Einsicht, Standpunkt: The Hermeneutics of Interpretation in Heidegger's Reading of Kant's Kritik der reinen Vernunft",
+      "level": "fine",
+      "token_count": 736
+    },
+    {
+      "id": "fine-154",
+      "title": "Relational Being (πρός ἄλληλα / Zueinander-sein): Relatives, Excess and Deficiency, and Their Dependence on οὐσία",
+      "level": "fine",
+      "token_count": 696
+    },
+    {
+      "id": "fine-155",
+      "title": "Inständigkeit and Insistenz: Standing-in the Da and the Founding of the Truth of Seyn",
+      "level": "fine",
+      "token_count": 624
+    },
+    {
+      "id": "fine-156",
+      "title": "Befindlichkeit as Attuned Self-Finding (gestimmtes Sichbefinden)",
+      "level": "fine",
+      "token_count": 717
+    },
+    {
+      "id": "fine-157",
+      "title": "Hearing-Along and Wisdom: ἀΐω, ἐπαΐοντας and the Heraclitean σοφόν as Attentive Belonging to Λόγος",
+      "level": "fine",
+      "token_count": 691
+    },
+    {
+      "id": "fine-158",
+      "title": "Augustine on Fear (metus): Timor servilis, Timor castus, and the Question of What Is to Be Loved",
+      "level": "fine",
+      "token_count": 624
+    },
+    {
+      "id": "fine-159",
+      "title": "Eternal Beings, Time-Measure, and Teachability (αἰών, ἀεὶ ὄντα, μαθηματικά)",
+      "level": "fine",
+      "token_count": 642
+    },
+    {
+      "id": "fine-16",
+      "title": "Das Unheimliche and the Polis: Dwelling, Homelessness, and the Site of Being in Heidegger's Antigone Reading",
+      "level": "fine",
+      "token_count": 898
+    },
+    {
+      "id": "fine-160",
+      "title": "Verfehlen und Un-richtigkeit des Aussagens: Missing the Mark in Assertion",
+      "level": "fine",
+      "token_count": 652
+    },
+    {
+      "id": "fine-161",
+      "title": "Self-Return and Self-Retention: Sich-vorweg-sein als Zurückkommen and the Proposition of Reflexive Knowing (ἐπιστρεπτικόν)",
+      "level": "fine",
+      "token_count": 824
+    },
+    {
+      "id": "fine-162",
+      "title": "Growth, Development, and Succession: Gewächs, Wachstum, and the Temporal Sequencing of Life toward Death",
+      "level": "fine",
+      "token_count": 691
+    },
+    {
+      "id": "fine-163",
+      "title": "Aussprechen and Expressness: The Explicit Utterance (Ausgesprochenheit) of Being and Beings",
+      "level": "fine",
+      "token_count": 717
+    },
+    {
+      "id": "fine-164",
+      "title": "Der Feldweg as Path of Thinking: Wayfaring, Movement, and the Experience of Thinking",
+      "level": "fine",
+      "token_count": 574
+    },
+    {
+      "id": "fine-165",
+      "title": "An-fang as Self-Gathering Beginning: Sichfangen, Sich-auf-fangen, and Er-einigung",
+      "level": "fine",
+      "token_count": 717
+    },
+    {
+      "id": "fine-166",
+      "title": "Hermeneutica sacra: The Early Modern and Patristic Tradition of Scriptural Interpretation",
+      "level": "fine",
+      "token_count": 751
+    },
+    {
+      "id": "fine-167",
+      "title": "Pseudēs Logos and the Dialogical Daring of Non-Being (Sophist)",
+      "level": "fine",
+      "token_count": 551
+    },
+    {
+      "id": "fine-168",
+      "title": "Gegeneinander and Begegnung: Opposition, Encounter, and the Strife of Beings",
+      "level": "fine",
+      "token_count": 533
+    },
+    {
+      "id": "fine-169",
+      "title": "Λόγος τινός and the Problem of Concealment (verdeckt) in Scientific Discourse",
+      "level": "fine",
+      "token_count": 549
+    },
+    {
+      "id": "fine-17",
+      "title": "Continuity, Magnitude, and Position: Aristotle's Doctrine of the Continuum (συνεχές, μέγεθος, θέσις, ἀριθμός)",
+      "level": "fine",
+      "token_count": 952
+    },
+    {
+      "id": "fine-170",
+      "title": "Erschließen and Mitrufen: The Co-Disclosing Call of What Is Opened (Aufgeschlossenes)",
+      "level": "fine",
+      "token_count": 695
+    },
+    {
+      "id": "fine-171",
+      "title": "Bergen und Verbergen: The Sheltering-Concealing Granting of Being (Wahrnis / Wahren)",
+      "level": "fine",
+      "token_count": 627
+    },
+    {
+      "id": "fine-172",
+      "title": "Walten and Anwesen: The Verbal Essence (Wesen) of Presencing, from Anwesenheit to Staatswesen",
+      "level": "fine",
+      "token_count": 571
+    },
+    {
+      "id": "fine-173",
+      "title": "Vorgabe and Vormeinung: The Pre-given Fore-structure of Interpretation",
+      "level": "fine",
+      "token_count": 518
+    },
+    {
+      "id": "fine-174",
+      "title": "Entmachtung der φύσις and the Collapse (Einsturz) of Beyng's Empowerment (Seinsermächtigung)",
+      "level": "fine",
+      "token_count": 669
+    },
+    {
+      "id": "fine-175",
+      "title": "Socratic Midwifery: βασανίζειν and the Testing of Offspring (Theaetetus)",
+      "level": "fine",
+      "token_count": 513
+    },
+    {
+      "id": "fine-176",
+      "title": "Ermöglichung and Entwurf: Enabling, Projection, and Capacity (ermöglicht, das Entworfene, vermag)",
+      "level": "fine",
+      "token_count": 573
+    },
+    {
+      "id": "fine-177",
+      "title": "Ecstatic Temporality: das Gewesende and Sich-Zeitigen (Zeitigung)",
+      "level": "fine",
+      "token_count": 499
+    },
+    {
+      "id": "fine-178",
+      "title": "The Aristotelian Aporetic Question of Time: Being-or-Not-Being (ὄν/μὴ ὄν) and φύσις",
+      "level": "fine",
+      "token_count": 631
+    },
+    {
+      "id": "fine-179",
+      "title": "ὑπάρχειν and in-esse: Belonging-to, Inherence, and the Prehistory of Predication",
+      "level": "fine",
+      "token_count": 640
+    },
+    {
+      "id": "fine-18",
+      "title": "Kehre, Ereignis-Differenz and the Danger/Saving Turn: Unter-Schied, Austrag, Brauch, Enteignis",
+      "level": "fine",
+      "token_count": 890
+    },
+    {
+      "id": "fine-180",
+      "title": "Entzweiung and zer-reissen: Rupture, Sundering, and the Two-fold",
+      "level": "fine",
+      "token_count": 444
+    },
+    {
+      "id": "fine-181",
+      "title": "Being-Outside: Draußensein, außerhalb, and ἔξω as the Topology of Exteriority",
+      "level": "fine",
+      "token_count": 553
+    },
+    {
+      "id": "fine-19",
+      "title": "Being as Copula and Manifold Saying: Sein, τὸ ὄν, and the Grammar of Ist (πολλαχῶς λεγόμενον)",
+      "level": "fine",
+      "token_count": 917
+    },
+    {
+      "id": "fine-2",
+      "title": "Φύσις and Self-Concealing: Heraclitean Fragments 123, 16 and 51 in Heidegger's Reading (Aufgehen/Untergehen, κρύπτεσθαι, ἁρμονία/ἔρις)",
+      "level": "fine",
+      "token_count": 1118
+    },
+    {
+      "id": "fine-20",
+      "title": "Identität und Selbigkeit des Seins: Parmenidean τὸ αὐτό, ἔστι γὰρ εἶναι, and the Zusammengehörigkeit of Denken and Sein",
+      "level": "fine",
+      "token_count": 871
+    },
+    {
+      "id": "fine-21",
+      "title": "Seynsgeschichtliches Denken: Er-eignis, Da-sein and the Abandonment of Being (Seinsverlassenheit/Machenschaft)",
+      "level": "fine",
+      "token_count": 918
+    },
+    {
+      "id": "fine-22",
+      "title": "Sorge and Zeitlichkeit: Care, Temporal Ekstases, and the Vulgar Concept of Time (with the Poros–Penia Motif of Need)",
+      "level": "fine",
+      "token_count": 845
+    },
+    {
+      "id": "fine-23",
+      "title": "Andenken, Danken, and the Call to Thought: Denken as Gedächtnis in Hölderlin's Hymnic Poetizing and the Greek τὸ δεινόν",
+      "level": "fine",
+      "token_count": 888
+    },
+    {
+      "id": "fine-24",
+      "title": "Fug, Un-fug and Dike: Heidegger's Reading of the Anaximander Fragment (δίκη, ἀδικία, τίσις, Weile)",
+      "level": "fine",
+      "token_count": 958
+    },
+    {
+      "id": "fine-25",
+      "title": "Unverborgenheit and Verborgenheit: The Privative Structure of Truth as Aletheia (Entbergung, Verbergung, Verstellung, ψεῦδος)",
+      "level": "fine",
+      "token_count": 838
+    },
+    {
+      "id": "fine-26",
+      "title": "Der Satz vom Grund: Grund, ratio, and the Principle of Sufficient Reason (Vorstellen, Vernunft, Ab-Grund)",
+      "level": "fine",
+      "token_count": 863
+    },
+    {
+      "id": "fine-27",
+      "title": "Resoluteness, Conscience and Being-toward-death: Authentic Seinkönnen in Sein und Zeit (with a political-historical extension)",
+      "level": "fine",
+      "token_count": 841
+    },
+    {
+      "id": "fine-28",
+      "title": "Worldhood and Being-in-the-World: Umwelt, Räumlichkeit, and the Critique of the Subject–Object Picture of Knowing",
+      "level": "fine",
+      "token_count": 826
+    },
+    {
+      "id": "fine-29",
+      "title": "Heraclitean κόσμος as ever-living πῦρ: Measure, Kindling, and the Lightning-Steered Whole",
+      "level": "fine",
+      "token_count": 937
+    },
+    {
+      "id": "fine-3",
+      "title": "Aristotelian Rhetoric: Πάθη, Δόξα, and the Disposition (ἕξις/ἦθος) of Being-Moved in Speech",
+      "level": "fine",
+      "token_count": 906
+    },
+    {
+      "id": "fine-30",
+      "title": "Essentia and Existentia: The Idea, Whatness/Thatness, and the Platonic Transformation of Truth",
+      "level": "fine",
+      "token_count": 825
+    },
+    {
+      "id": "fine-31",
+      "title": "Zeug, Bewandtnis and Verweisungsganzheit: The Referential Structure of the Ready-to-hand (Zuhandensein)",
+      "level": "fine",
+      "token_count": 877
+    },
+    {
+      "id": "fine-32",
+      "title": "Philosophie, Wissenschaft, and Glaube: Heidegger's Early Freiburg Delimitation of Philosophy from Weltanschauung, Theology, and Positive Science",
+      "level": "fine",
+      "token_count": 864
+    },
+    {
+      "id": "fine-33",
+      "title": "Geschick, Geschichte and the Destining of a Volk: Sending, Power, and the Eschatology of Being",
+      "level": "fine",
+      "token_count": 954
+    },
+    {
+      "id": "fine-34",
+      "title": "Anfang and Untergang: The Originary Beginning, the Abendland, and the Overcoming of Metaphysics",
+      "level": "fine",
+      "token_count": 944
+    },
+    {
+      "id": "fine-35",
+      "title": "Umsicht, Zuhandenheit/Vorhandenheit and the Sight-Structure of Daseinsanalytik (Sicht, Durchsichtigkeit, cura)",
+      "level": "fine",
+      "token_count": 810
+    },
+    {
+      "id": "fine-36",
+      "title": "Noein and Vernehmen: Apprehension, Touching (thigein) and Non-Knowing (agnoein) as the Origin of Thinking",
+      "level": "fine",
+      "token_count": 910
+    },
+    {
+      "id": "fine-37",
+      "title": "Verum, ens creatum and the Scholastic Genealogy of Modern Certainty (Aquinas' De veritate → Descartes' cogito)",
+      "level": "fine",
+      "token_count": 852
+    },
+    {
+      "id": "fine-38",
+      "title": "Animal Benommenheit and Weltarmut: Enthemmungsring, Organism, and the Human Contrast (Fundamental Concepts of Metaphysics)",
+      "level": "fine",
+      "token_count": 930
+    },
+    {
+      "id": "fine-39",
+      "title": "Das Man, Verfallen und der Wirbel der Alltäglichkeit (with Pindaric/Greek echoes of hubris, ἄτη and τιμή)",
+      "level": "fine",
+      "token_count": 1054
+    },
+    {
+      "id": "fine-4",
+      "title": "Alētheia as Un-concealment: Lēthē, Pseudos, and the Divine (Daimonion) Ways of Showing and Hiding",
+      "level": "fine",
+      "token_count": 1040
+    },
+    {
+      "id": "fine-40",
+      "title": "Schein, Erscheinung, and Phänomen: Φαίνεσθαι as Self-Showing and Its Concealing Semblance",
+      "level": "fine",
+      "token_count": 873
+    },
+    {
+      "id": "fine-41",
+      "title": "Zeit, Jetzt, and Ewigkeit: Time-Intuition between Kant, Hegel, and Parmenides/Aristotle (Selbstaffektion, nunc stans, Geist)",
+      "level": "fine",
+      "token_count": 902
+    },
+    {
+      "id": "fine-42",
+      "title": "Λόγος ἀποφαντικός and the Problem of Synthesis–Diairesis: Assertion, Meaningful Voice, and the Genealogy of Judgment-Theory (Urteilstheorie)",
+      "level": "fine",
+      "token_count": 1007
+    },
+    {
+      "id": "fine-43",
+      "title": "Lichtung, Offenheit and the Light-Metaphor: lumen naturale, ἀλήθεια and the Clearing of Being",
+      "level": "fine",
+      "token_count": 973
+    },
+    {
+      "id": "fine-44",
+      "title": "Weltbildung and the Als-Struktur: World, Disclosure, and the Animal's Poverty (Welt, weltbildend, weltarm, weltlos)",
+      "level": "fine",
+      "token_count": 929
+    },
+    {
+      "id": "fine-45",
+      "title": "Sprache, Dichtung, and Hearing: The Saying of Language (Wesen der Sprache) between Wort, Schweigen, and Technical Language",
+      "level": "fine",
+      "token_count": 822
+    },
+    {
+      "id": "fine-46",
+      "title": "Dasein, Existenz, and the Facticity of Being-in-the-World: Existential Analytic Against Traditional Ontology",
+      "level": "fine",
+      "token_count": 1057
+    },
+    {
+      "id": "fine-47",
+      "title": "Angst, Nichts, and Unheimlichkeit: The Disclosure of Nothingness and Sudden Illuminating Insight (ἀγχίνοια)",
+      "level": "fine",
+      "token_count": 984
+    },
+    {
+      "id": "fine-48",
+      "title": "Möglichkeit, Vermögen und Vollzug: The Modal-Enactive Structure of Factical Life and Equipmental Being",
+      "level": "fine",
+      "token_count": 878
+    },
+    {
+      "id": "fine-49",
+      "title": "Geschichtlichkeit, Wiederholung, and the Retrieval of Tradition (Überlieferung)",
+      "level": "fine",
+      "token_count": 789
+    },
+    {
+      "id": "fine-5",
+      "title": "Ge-Stell and the Circuit of Bestellen: Heidegger's Essence of Technology (with the Counter-Motif of the Gering/Ring)",
+      "level": "fine",
+      "token_count": 895
+    },
+    {
+      "id": "fine-50",
+      "title": "Ἀ-λήθεια as Unconcealment: Privative Truth, Lethe, and Disclosure (Unverborgenheit / Entbergung)",
+      "level": "fine",
+      "token_count": 792
+    },
+    {
+      "id": "fine-51",
+      "title": "Nihilismus, Wille zur Macht, and the Completion of Metaphysics in Seinsvergessenheit",
+      "level": "fine",
+      "token_count": 798
+    },
+    {
+      "id": "fine-52",
+      "title": "Aussehen, Anblick, and Sehen: The Visual Determination of Being (ἰδέα/εἶδος/ὄψις) and Its Entanglement with Moira, Will to Power, and Cognitio",
+      "level": "fine",
+      "token_count": 865
+    },
+    {
+      "id": "fine-53",
+      "title": "Gelassenheit and the Gegnet: Releasement, Waiting, and the Region of Region-ing (Zeit-Spiel-Raum)",
+      "level": "fine",
+      "token_count": 818
+    },
+    {
+      "id": "fine-54",
+      "title": "Grundstimmung der tiefen Langeweile and the Augenblick: Attunement, Emptiness, and the Disclosure of Beings as a Whole (Die Grundbegriffe der Metaphysik)",
+      "level": "fine",
+      "token_count": 934
+    },
+    {
+      "id": "fine-55",
+      "title": "Das Geringe und das Ge-Ringe: Weile, Be-dingen, and Befugnis in the Late Heidegger",
+      "level": "fine",
+      "token_count": 973
+    },
+    {
+      "id": "fine-56",
+      "title": "Wesen as Pre-Seen Look: Herstellen, τὸ τί ἦν εἶναι, and the Antique Determinations of Essence",
+      "level": "fine",
+      "token_count": 772
+    },
+    {
+      "id": "fine-57",
+      "title": "Technik, Machenschaft and the Completion of Metaphysics: Will to Will, Devastation, and the Danger (Ge-fahr)",
+      "level": "fine",
+      "token_count": 789
+    },
+    {
+      "id": "fine-58",
+      "title": "Approach and Way-Making: Zugang, Auslegen and Bedeuten (ἀγχιβασίη, ἑρμηνεύειν, ἐνέργεια ἀτελής)",
+      "level": "fine",
+      "token_count": 956
+    },
+    {
+      "id": "fine-59",
+      "title": "Abgrund, Geschichtlichkeit and the Question of Sense: Ereignis, Weltnacht and the Platonic Community of Beings",
+      "level": "fine",
+      "token_count": 915
+    },
+    {
+      "id": "fine-6",
+      "title": "Kinesis, Dynamis and Energeia: Heidegger's Reading of Aristotelian Motion and Actuality (Physics III / Metaphysics Θ)",
+      "level": "fine",
+      "token_count": 889
+    },
+    {
+      "id": "fine-60",
+      "title": "Willing, Striving, and Life: Leibnizian Appetitus/Perceptio and the Metaphysics of Will (Wollen, Drang, Streben)",
+      "level": "fine",
+      "token_count": 939
+    },
+    {
+      "id": "fine-61",
+      "title": "Hören, Gehören, Zugehörigkeit: Listening, Belonging, and Attentiveness to the λόγος",
+      "level": "fine",
+      "token_count": 782
+    },
+    {
+      "id": "fine-62",
+      "title": "Place, Void, Separation and Mathematical Abstraction: τόπος, χώρα, χωρισμός and the Being of the vorhanden",
+      "level": "fine",
+      "token_count": 873
+    },
+    {
+      "id": "fine-63",
+      "title": "The Idea of the Good as Sun-like Principle: ἐπέκεινα τῆς οὐσίας, Light, and the Onto-Theological Divine",
+      "level": "fine",
+      "token_count": 1091
+    },
+    {
+      "id": "fine-64",
+      "title": "Jemeinigkeit, Leiblichkeit, and Verfallenheit: Embodied Dasein between Eigentlichkeit and the Technical Language of Information",
+      "level": "fine",
+      "token_count": 868
+    },
+    {
+      "id": "fine-65",
+      "title": "The Metaphysical Definition of the Human: ζῷον λόγον ἔχον / animal rationale and the Question of the Seinsart of Dasein, Person, and Erlebnis",
+      "level": "fine",
+      "token_count": 1030
+    },
+    {
+      "id": "fine-66",
+      "title": "Halten, Verhalten, Verhältnis: The Holding-Family and Dwelling in the Ereignis",
+      "level": "fine",
+      "token_count": 825
+    },
+    {
+      "id": "fine-67",
+      "title": "Γένεσις–φθορά and the Measured Cycles of Becoming (κίνησις, μέτρα, ὦραι)",
+      "level": "fine",
+      "token_count": 1004
+    },
+    {
+      "id": "fine-68",
+      "title": "Life, Desire, and Motion: ὄρεξις, ζῆν, and the Living Being (ζῷον) between Aristotle's De motu animalium and Plato's εἶδος",
+      "level": "fine",
+      "token_count": 952
+    },
+    {
+      "id": "fine-69",
+      "title": "Dichterisches Wohnen: Poetic Dwelling, Measure-Taking (Maß-Nahme), and the Between (Zwischen)",
+      "level": "fine",
+      "token_count": 841
+    },
+    {
+      "id": "fine-7",
+      "title": "Ἓν–Πάντα and Πόλεμος: The One-All, Strife, and the Sophon in Heraclitus (with Aristotelian Universality and Onto-theological Echoes)",
+      "level": "fine",
+      "token_count": 1013
+    },
+    {
+      "id": "fine-70",
+      "title": "Herkunft des Anwesens: Being as Presencing, Origin, and the Question of the Many Meanings of Being (τὸ ὄν λέγεται πολλαχῶς)",
+      "level": "fine",
+      "token_count": 919
+    },
+    {
+      "id": "fine-71",
+      "title": "Vorstellung and Repraesentatio: Presentation of the Present (Anwesenheit) and its Modern Representational Transformation",
+      "level": "fine",
+      "token_count": 808
+    },
+    {
+      "id": "fine-72",
+      "title": "Ontologie, Phänomenologie und Hermeneutik: Von der Schulmetaphysik (metaphysica generalis/specialis) zur Entlebung und zur hermeneutischen Intuition",
+      "level": "fine",
+      "token_count": 1010
+    },
+    {
+      "id": "fine-73",
+      "title": "Bild, Bildung and Paradeigma: Image, Formation and Persuasion (rhetoric/enthymeme) between Plato and Aristotle",
+      "level": "fine",
+      "token_count": 976
+    },
+    {
+      "id": "fine-74",
+      "title": "Ordering, Essence, and Remembrance: The Guiding Question τί τὸ ὄν and the Dispositions of Being (τάξις, φύσις, αἶσα, μνημοσύνη)",
+      "level": "fine",
+      "token_count": 1131
+    },
+    {
+      "id": "fine-75",
+      "title": "Es gibt Sein, Erfahren, and the Sache of Thinking: Givenness, Experience, and Philosophy as Concern with Truth (ἀλήθεια)",
+      "level": "fine",
+      "token_count": 1002
+    },
+    {
+      "id": "fine-76",
+      "title": "Währen, Gewähren und Wahren: Gönnen, Wahrheit und das Wesen als Fortwährendes",
+      "level": "fine",
+      "token_count": 839
+    },
+    {
+      "id": "fine-77",
+      "title": "Bauen–Wohnen–Freien: Etymology of Dwelling, Sparing and Peace (Buan, bin, Frye)",
+      "level": "fine",
+      "token_count": 827
+    },
+    {
+      "id": "fine-78",
+      "title": "Leitfrage and Grundfrage: The Question of the Being of Beings and the Preliminary Questioning of Truth (Sein des Seienden, Ontologische Differenz, Logos)",
+      "level": "fine",
+      "token_count": 837
+    },
+    {
+      "id": "fine-79",
+      "title": "Auseinandersetzung as Wieder-holung: Heraclitean Conflict, Harmony, and Guiding Beckoning (Wink, Führung, τόλμα)",
+      "level": "fine",
+      "token_count": 1123
+    },
+    {
+      "id": "fine-8",
+      "title": "Anwesen/Anwesenheit and Gegenwart: Presencing, the Es gibt, and the Temporal Determination of Being",
+      "level": "fine",
+      "token_count": 796
+    },
+    {
+      "id": "fine-80",
+      "title": "Handlung, Herstellung and the Being of the πρᾶγμα: Hand, Writing (Schrift) and Production-Ontology",
+      "level": "fine",
+      "token_count": 897
+    },
+    {
+      "id": "fine-81",
+      "title": "Sprache, Gerede und Lesen: Sprechen, Zuhören und Spiel als Weisen des Wohnens im Seyn",
+      "level": "fine",
+      "token_count": 921
+    },
+    {
+      "id": "fine-82",
+      "title": "Grammatical Articulation of Λόγος: ὄνομα, ῥῆμα, πτῶσις/ἔγκλισις and the Rhythm (ῥυσμός) of Language",
+      "level": "fine",
+      "token_count": 990
+    },
+    {
+      "id": "fine-83",
+      "title": "Aufenthalt, Ethos and the Presence of the Gods: 'εἶναι γὰρ καὶ ἐνταῦθα θεούς' and the Unheimlich Dwelling of Mortals",
+      "level": "fine",
+      "token_count": 970
+    },
+    {
+      "id": "fine-84",
+      "title": "Raum, Ort, and Extensio: From Einräumen to Cartesian res corporea and the Problem of Force",
+      "level": "fine",
+      "token_count": 716
+    },
+    {
+      "id": "fine-85",
+      "title": "Synthesis, Spontaneität und das Sein ἐν διανοίᾳ: Von Aristotelischer σύνθεσις zu Kantischer synthesis speciosa",
+      "level": "fine",
+      "token_count": 897
+    },
+    {
+      "id": "fine-86",
+      "title": "Being, Res and Realitas: Scholastic–Kantian Ontology of the Ens, Transcendentals, and Personalitas, read against Greek Categories of Being",
+      "level": "fine",
+      "token_count": 874
+    },
+    {
+      "id": "fine-87",
+      "title": "Wirken and Wirklichkeit: Working, Effecting, and Actuality (from the Jug to vita contemplativa)",
+      "level": "fine",
+      "token_count": 799
+    },
+    {
+      "id": "fine-88",
+      "title": "Besinnung and Nearness: Be-sinnendes Denken, the Lichtung des Seins, and the Simple (ἁπλᾶ) as Ereignis-Proximity",
+      "level": "fine",
+      "token_count": 935
+    },
+    {
+      "id": "fine-89",
+      "title": "Helle, Lichtung, and the Transparent (διαφανές): Presencing, Derivation, and the Common/Proper (κοινά–ἴδιον)",
+      "level": "fine",
+      "token_count": 1028
+    },
+    {
+      "id": "fine-9",
+      "title": "Peras and Telos: Limit, Completion, and the Unlimited from Greek Boundary to Modern Machination",
+      "level": "fine",
+      "token_count": 818
+    },
+    {
+      "id": "fine-90",
+      "title": "Mut, Brauchen, and Armut: The Mood-Register of Being's Claim (Zumutung, Nichtung, and the Unity of the One)",
+      "level": "fine",
+      "token_count": 903
+    },
+    {
+      "id": "fine-91",
+      "title": "Kategorien and Existenzialien: κατηγορεῖν, Aussage, and the Topologie des Seyns (Ortschaft)",
+      "level": "fine",
+      "token_count": 872
+    },
+    {
+      "id": "fine-92",
+      "title": "Poiesis, Mimesis and Method: the Demiurge-Imitator Passage (Republic X) and the Question of Method in the Completion of Philosophy",
+      "level": "fine",
+      "token_count": 1081
+    },
+    {
+      "id": "fine-93",
+      "title": "Seinsfrage and Fundamentalontologie: Questioning, Seinsverständnis, and the Destruktion of the Ontological Tradition",
+      "level": "fine",
+      "token_count": 936
+    },
+    {
+      "id": "fine-94",
+      "title": "Dialektik, Sophistik, and the Philosopher's Bios: Sachlichkeit versus Schein in Plato's Sophist",
+      "level": "fine",
+      "token_count": 905
+    },
+    {
+      "id": "fine-95",
+      "title": "Gewissheit, Subjektität und Rechtfertigung: the Cartesian-modern securing of the subject (cogito, Sicherheit, Gerechtigkeit)",
+      "level": "fine",
+      "token_count": 922
+    },
+    {
+      "id": "fine-96",
+      "title": "Geheiss and Imperium: Command, Call, and Deception in Was heisst Denken?",
+      "level": "fine",
+      "token_count": 817
+    },
+    {
+      "id": "fine-97",
+      "title": "Mitsein and the Worlds of Co-Existence: Mitwelt, Einfühlung, and the Critique of Theoretical Anschauung",
+      "level": "fine",
+      "token_count": 798
+    },
+    {
+      "id": "fine-98",
+      "title": "Death, Ending, and Wholeness of Dasein (Tod, Ende, Ganzsein) in Sein und Zeit Division II",
+      "level": "fine",
+      "token_count": 855
+    },
+    {
+      "id": "fine-99",
+      "title": "Riss, Grundriss, and the Mathematical Projection of Nature: Thinghood, Law, and Research (Was ist ein Ding?)",
+      "level": "fine",
+      "token_count": 776
+    }
+  ]
+}
