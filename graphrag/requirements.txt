@@ -1,0 +1,11 @@
+# Dodatak na knowledge_graph/requirements.txt (ne zamenjuje ga).
+rdflib>=7.0              # lokalno čitanje ereignis_kg.ttl
+SPARQLWrapper>=2.0       # upiti preko Fuseki/GraphDB endpointa
+scikit-learn>=1.4        # TfidfEmbedder (retko-matrični, podrazumevan)
+scipy>=1.11              # čuvanje retke matrice indeksa
+numpy>=1.26
+anthropic>=2.0           # sastavljanje odgovora (već je u glavnom requirements)
+python-dotenv>=1.0       # ANTHROPIC_API_KEY iz .env
+
+# Opciono, za semantički retrieval umesto leksičkog:
+# sentence-transformers>=3.0
