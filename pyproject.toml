@@ -10,8 +10,10 @@ dependencies = [
     "pytest>=8.0",
     "python-dotenv>=1.0",
     "pyvis>=0.3",
+    "rapidfuzz>=3.14.7",
     "rdflib>=7.0",
     "requests>=2.34.2",
+    "sentence-transformers>=6.3.0",
 ]
 
 [tool.uv]
