@@ -1,386 +1,171 @@
+"""LocalSearch: od rangiranih relacija sa dokazima sklapa kontekst za LLM.
 
-from graphrag.local_search.retrieval.models import (
-    RankedRelationship,
-    RelationshipProvenance,
-    LocalSearchSource,
+Relacije istog čvora i iste veze se spajaju u jednu liniju (npr. petnaest
+alternativnih izraza jednog pojma je jedna linija sa nabrajanjem), pa
+kontekst ne troši mesto na ponavljanje. Redosled linija prati ocenu prve
+(najbolje rangirane) relacije u grupi.
+
+Svaki dokazni isečak ima oznaku izvora [S1], [S2]...; spisak izvora (URL
+stranica) je na kraju. Tako odgovor može da se potkrepi izvorom.
+
+Granice (sve se menjaju kroz konstruktor):
+  max_relationships             najviše linija (grupa relacija) u kontekstu
+  max_objects_per_line          najviše nabrojanih objekata u jednoj liniji
+  max_evidence_per_relationship najviše dokaza uz jednu liniju
+  max_total_evidence            najviše dokaza u celom kontekstu
+  max_evidence_chars            najveća dužina jednog isečka
+  max_context_chars             najveća dužina celog konteksta (zajedno sa
+                                spiskom izvora); linija koja ne staje se
+                                ne uključuje, a `truncated` se postavlja
+
+Dokazi dolaze već poređani od najpouzdanijih (ProvenanceRetriever). Isti
+tekst se ne ponavlja u kontekstu, a uz jednu liniju se preferiraju
+različiti izvori.
+"""
+from __future__ import annotations
+
+import re
+from typing import Callable, Iterable
+
+from rdflib import URIRef
+from urllib.parse import unquote
+
+from graphrag.local_search.models import (
     LocalSearchResult,
+    LocalSearchSource,
+    ProvenanceRecord,
+    RelationshipProvenance,
 )
+from graphrag.local_search.predicates import predicate_text
+
+_WS = re.compile(r"\s+")
 
 
 class LocalSearch:
-
     def __init__(
         self,
         max_relationships: int = 15,
-        max_evidence_per_relationship: int = 3,
+        max_objects_per_line: int = 8,
+        max_evidence_per_relationship: int = 2,
         max_total_evidence: int = 30,
-        max_evidence_chars: int = 1500,
-        max_context_chars: int = 12000,
+        max_evidence_chars: int = 400,
+        max_context_chars: int = 6000,
     ):
+        for name, value in (
+            ("max_relationships", max_relationships),
+            ("max_objects_per_line", max_objects_per_line),
+            ("max_evidence_per_relationship", max_evidence_per_relationship),
+            ("max_total_evidence", max_total_evidence),
+            ("max_evidence_chars", max_evidence_chars),
+            ("max_context_chars", max_context_chars),
+        ):
+            if value < 1:
+                raise ValueError(f"{name} mora biti >= 1")
         self.max_relationships = max_relationships
-        self.max_evidence_per_relationship = (
-            max_evidence_per_relationship
-        )
+        self.max_objects_per_line = max_objects_per_line
+        self.max_evidence_per_relationship = max_evidence_per_relationship
         self.max_total_evidence = max_total_evidence
         self.max_evidence_chars = max_evidence_chars
         self.max_context_chars = max_context_chars
 
-    # ---------------------------------------------------------
-    # POMOCNE METODE
-    # ---------------------------------------------------------
-
+    # -- grupisanje --------------------------------------------------
     @staticmethod
-    def _relationship_key(relationship):
-        """
-        Jedinstveni ključ RDF relacije.
-        """
+    def _group(results: list[RelationshipProvenance]) -> list[list[RelationshipProvenance]]:
+        """Grupe (čvor, veza) redom kojim se prvi put pojave u rangiranju."""
+        groups: dict[tuple[str, str], list[RelationshipProvenance]] = {}
+        for item in results:
+            rel = item.ranked_relationship.relationship
+            groups.setdefault((str(rel.subject), str(rel.predicate)), []).append(item)
+        return list(groups.values())
 
-        return (
-            relationship.subject,
-            relationship.predicate,
-            relationship.object,
-        )
+    def _head(self, group: list[RelationshipProvenance], label: Callable[[URIRef], str]) -> str:
+        first = group[0].ranked_relationship.relationship
+        objects, seen = [], set()
+        for item in group:
+            text = label(item.ranked_relationship.relationship.object)
+            if text.casefold() not in seen:
+                seen.add(text.casefold())
+                objects.append(text)
+        shown = objects[: self.max_objects_per_line]
+        rest = len(objects) - len(shown)
+        tail = f"; … (još {rest})" if rest > 0 else ""
+        return f"{label(first.subject)} — {predicate_text(first.predicate)} — " + "; ".join(shown) + tail
 
-    @staticmethod
-    def _evidence_score(evidence):
-        """
-        Heuristička procena kvaliteta dokaza.
-        """
+    # -- dokazi ------------------------------------------------------
+    def _clip(self, text: str) -> str:
+        text = _WS.sub(" ", text).strip()
+        if len(text) <= self.max_evidence_chars:
+            return text
+        return text[: self.max_evidence_chars].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
-        score = 0.0
-
-        if evidence.evidence_text:
-            score += 0.50
-
-        if evidence.source_uri:
-            score += 0.30
-
-        if evidence.verification:
-            score += 0.20
-
-        return score
-
-    @staticmethod
-    def _uri_label(uri):
-        """
-        Pretvara URI u čitljiv naziv.
-        """
-
-        value = str(uri).rstrip("/#")
-
-        if "/" in value:
-            value = value.rsplit("/", 1)[-1]
-        elif "#" in value:
-            value = value.rsplit("#", 1)[-1]
-
-        return value.replace("_", " ")
-
-    # ---------------------------------------------------------
-    # IZBOR DOKAZA
-    # ---------------------------------------------------------
-
-    def _select_evidence(
-        self,
-        ranked_relationships,
-        provenance_by_key,
-    ):
-        """
-        Bira dokaze za svaku rangiranu relaciju.
-
-        Poštuje:
-        - maksimalan broj dokaza po relaciji;
-        - maksimalan ukupan broj dokaza;
-        - preferiranje različitih izvora.
-
-        Vraća filtrirane RelationshipProvenance objekte.
-        """
-
-        selected = []
-        total_selected = 0
-        truncated = False
-
-        for ranked in ranked_relationships:
-
-            relationship = ranked.relationship
-            key = self._relationship_key(relationship)
-
-            provenance = provenance_by_key.get(key)
-
-            if provenance is None:
+    def _select(self, evidence: Iterable[ProvenanceRecord], used_texts: set[str], budget: int):
+        """[(izvor, tekst, verifikacija)] za jednu liniju."""
+        chosen, sources = [], set()
+        for ev in evidence:
+            if len(chosen) >= min(self.max_evidence_per_relationship, budget):
+                break
+            if not ev.evidence_text or ev.source_uri is None:
                 continue
+            text = self._clip(ev.evidence_text)
+            if text.casefold() in used_texts or str(ev.source_uri) in sources:
+                continue
+            sources.add(str(ev.source_uri))
+            chosen.append((str(ev.source_uri), text, ev.verification))
+        return chosen
 
-            evidence = sorted(
-                provenance.evidence,
-                key=self._evidence_score,
-                reverse=True,
-            )
-
-            selected_for_relationship = []
-            seen_sources = set()
-
-            for record in evidence:
-
-                if len(selected_for_relationship) >= (
-                    self.max_evidence_per_relationship
-                ):
-                    truncated = True
-                    break
-
-                if total_selected >= self.max_total_evidence:
-                    truncated = True
-                    break
-
-                source = (
-                    str(record.source_uri)
-                    if record.source_uri
-                    else None
-                )
-
-                # Preferiramo različite izvore unutar relacije.
-                if source and source in seen_sources:
-                    continue
-
-                selected_for_relationship.append(record)
-                total_selected += 1
-
-                if source:
-                    seen_sources.add(source)
-
-            if len(selected_for_relationship) < len(evidence):
-                truncated = True
-
-            selected.append(
-                RelationshipProvenance(
-                    ranked_relationship=provenance.ranked_relationship,
-                    evidence=tuple(selected_for_relationship),
-                    total_evidence_count=provenance.total_evidence_count,
-                )
-            )
-
-        return selected, truncated
-
-    # ---------------------------------------------------------
-    # IZBOR IZVORA
-    # ---------------------------------------------------------
-
+    # -- prikaz ------------------------------------------------------
     @staticmethod
-    def _build_sources(provenance_results):
-        """
-        Formira listu jedinstvenih izvora.
+    def _render(blocks: list[tuple[str, list]], source_ids: dict[str, str]) -> str:
+        lines = ["Relacije iz grafa znanja (od najrelevantnije):"]
+        for n, (head, evidence) in enumerate(blocks, 1):
+            lines.append(f"[{n}] {head}")
+            for uri, text, verification in evidence:
+                mark = f" ({verification})" if verification else ""
+                lines.append(f'    [{source_ids[uri]}] "{text}"{mark}')
+        if source_ids:
+            lines.append("")
+            lines.append("Izvori:")
+            lines.extend(f"[{sid}] {unquote(uri)}" for uri, sid in source_ids.items())
+        return "\n".join(lines)
 
-        Svakom izvoru dodeljuje oznaku S1, S2...
-        """
-
-        sources = []
-        source_ids = {}
-
-        for item in provenance_results:
-
-            for evidence in item.evidence:
-
-                if not evidence.source_uri:
-                    continue
-
-                source_uri = str(evidence.source_uri)
-
-                if source_uri in source_ids:
-                    continue
-
-                source_id = f"S{len(sources) + 1}"
-
-                source_ids[source_uri] = source_id
-
-                sources.append(
-                    LocalSearchSource(
-                        source_id=source_id,
-                        source_uri=source_uri,
-                    )
-                )
-
-        return sources, source_ids
-
-    # ---------------------------------------------------------
-    # FORMIRANJE KONTEKSTA
-    # ---------------------------------------------------------
-
-    def _build_context(
+    # -- sklapanje ---------------------------------------------------
+    def build(
         self,
-        relationships,
-        provenance_by_key,
-        source_ids,
-    ):
-        """
-        Formira tekstualni kontekst za LLM.
+        provenance_results: list[RelationshipProvenance],
+        label: Callable[[URIRef], str],
+    ) -> LocalSearchResult:
+        """`label` daje čitljivu oznaku čvora (RelationshipRanker.label)."""
+        groups = self._group(provenance_results)
+        blocks: list[tuple[str, list]] = []
+        source_ids: dict[str, str] = {}
+        used_texts: set[str] = set()
+        included: list[RelationshipProvenance] = []
+        total = 0
+        truncated = len(groups) > self.max_relationships
 
-        Koristi isključivo prethodno odabrane dokaze.
-        """
-
-        sections = []
-        truncated = False
-
-        for index, ranked in enumerate(
-            relationships,
-            start=1,
-        ):
-
-            relationship = ranked.relationship
-
-            subject = self._uri_label(relationship.subject)
-            predicate = self._uri_label(relationship.predicate)
-            obj = self._uri_label(relationship.object)
-
-            section = [
-                f"Relationship {index}:",
-                f"Subject: {subject}",
-                f"Predicate: {predicate}",
-                f"Object: {obj}",
-                f"Relevance score: {ranked.total_score:.3f}",
-            ]
-
-            key = self._relationship_key(relationship)
-
-            provenance = provenance_by_key.get(key)
-
-            if provenance:
-
-                for evidence_index, evidence in enumerate(
-                    provenance.evidence,
-                    start=1,
-                ):
-
-                    evidence_text = evidence.evidence_text
-
-                    source_uri = (
-                        str(evidence.source_uri)
-                        if evidence.source_uri
-                        else None
-                    )
-
-                    source_id = (
-                        source_ids.get(source_uri)
-                        if source_uri
-                        else None
-                    )
-
-                    if not evidence_text and not source_id:
-                        continue
-
-                    section.append(
-                        f"Evidence {evidence_index}:"
-                    )
-
-                    if evidence_text:
-
-                        if len(evidence_text) > self.max_evidence_chars:
-                            evidence_text = evidence_text[
-                                :self.max_evidence_chars
-                            ] + "..."
-                            truncated = True
-
-                        section.append(
-                            f"Text: {evidence_text}"
-                        )
-
-                    if source_id:
-                        section.append(
-                            f"Source: [{source_id}]"
-                        )
-
-                    if evidence.verification:
-                        section.append(
-                            f"Verification: {evidence.verification}"
-                        )
-
-            section_text = "\n".join(section)
-
-            candidate = "\n\n".join(
-                sections + [section_text]
+        for group in groups[: self.max_relationships]:
+            head = self._head(group, label)
+            evidence = self._select(
+                (e for item in group for e in item.evidence), used_texts, self.max_total_evidence - total
             )
 
-            if len(candidate) > self.max_context_chars:
+            trial_ids = dict(source_ids)
+            for uri, _, _ in evidence:
+                trial_ids.setdefault(uri, f"S{len(trial_ids) + 1}")
+            if blocks and len(self._render(blocks + [(head, evidence)], trial_ids)) > self.max_context_chars:
                 truncated = True
                 break
 
-            sections.append(section_text)
+            blocks.append((head, evidence))
+            source_ids = trial_ids
+            used_texts.update(text.casefold() for _, text, _ in evidence)
+            total += len(evidence)
+            included.extend(group)
 
-        return "\n\n".join(sections), truncated
-
-    # ---------------------------------------------------------
-    # GLAVNA METODA
-    # ---------------------------------------------------------
-
-    def search(
-        self,
-        ranked_relationships: list[RankedRelationship],
-        provenance_results: list[RelationshipProvenance],
-    ) -> LocalSearchResult:
-
-        # 1. Ograničavanje broja rangiranih relacija.
-
-        selected_relationships = ranked_relationships[
-            :self.max_relationships
-        ]
-
-        relationship_truncated = (
-            len(ranked_relationships) > len(selected_relationships)
-        )
-
-        # 2. Indeksiranje provenance podataka.
-
-        provenance_by_key = {}
-
-        for item in provenance_results:
-
-            key = self._relationship_key(
-                item.ranked_relationship.relationship
-            )
-
-            provenance_by_key[key] = item
-
-        # 3. Izbor dokaza.
-
-        selected_provenance, evidence_truncated = (
-            self._select_evidence(
-                selected_relationships,
-                provenance_by_key,
-            )
-        )
-
-        # 4. Formiranje liste jedinstvenih izvora.
-
-        sources, source_ids = self._build_sources(
-            selected_provenance
-        )
-
-        # 5. Indeksiranje filtriranih provenance podataka.
-
-        selected_provenance_by_key = {}
-
-        for item in selected_provenance:
-
-            key = self._relationship_key(
-                item.ranked_relationship.relationship
-            )
-
-            selected_provenance_by_key[key] = item
-
-        # 6. Formiranje konteksta.
-
-        context, context_truncated = self._build_context(
-            selected_relationships,
-            selected_provenance_by_key,
-            source_ids,
-        )
-
-        # 7. Konačni rezultat.
-
+        context = self._render(blocks, source_ids) if blocks else ""
         return LocalSearchResult(
             context=context,
-            relationships=tuple(selected_provenance),
-            sources=tuple(sources),
-            truncated=(
-                relationship_truncated
-                or evidence_truncated
-                or context_truncated
-            ),
+            relationships=tuple(included),
+            sources=tuple(LocalSearchSource(sid, uri) for uri, sid in source_ids.items()),
+            truncated=truncated,
         )

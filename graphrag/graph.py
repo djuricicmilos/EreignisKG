@@ -18,6 +18,7 @@ import sys
 import unicodedata
 from dataclasses import dataclass, field
 from urllib.parse import quote
+import re
 
 from . import config
 
@@ -164,6 +165,8 @@ class ConceptHit:
     lang: str
     matched: str
     exact: bool
+    score: float = 1.0
+    via: str = "lexical"
 
 
 class ConceptLinker:
@@ -195,11 +198,18 @@ class ConceptLinker:
             self.by_fold.setdefault(fold(label), []).append((iri, label, lang))
         print(f"[linker] {len(self.by_exact):,} oznaka pojmova", file=sys.stderr)
 
-    def link(self, question: str, limit: int = None) -> list[ConceptHit]:
-        """Traži najduže oznake koje se pojavljuju u pitanju.
+    @staticmethod
+    def _spans(label: str, hay: str) -> list[tuple[int, int]]:
+        """Mesta gde se `label` pojavljuje kao cela reč (ili niz reči)."""
+        pat = re.compile(r"(?<!\w)" + re.escape(label) + r"(?!\w)")
+        return [m.span() for m in pat.finditer(hay)]
 
-        Duže poklapanje pobeđuje ("Wahrheit des Seyns" pre "Seyn"),
-        a tačno poklapanje pre presavijenog.
+    def link(self, question: str, limit: int = None) -> list[ConceptHit]:
+        """Traži najduže oznake koje se pojavljuju u pitanju kao cele reči.
+
+        Duže poklapanje pobeđuje ("Wahrheit des Seyns" pre "Seyn"): oznaka
+        čije je svako pojavljivanje deo dužeg poklapanja se odbacuje.
+        Tačno poklapanje ide pre presavijenog.
         """
         limit = limit or config.TOP_K_CONCEPTS
         q_exact, q_fold = question, fold(question)
@@ -209,13 +219,20 @@ class ConceptLinker:
         for exact in (True, False):
             table = self.by_exact if exact else self.by_fold
             hay = q_exact if exact else q_fold
-            found = [lbl for lbl in table if len(lbl) > 2 and lbl in hay]
-            for lbl in sorted(found, key=len, reverse=True):
+            candidates = [lbl for lbl in table if len(lbl) > 2 and lbl in hay]
+            taken: list[tuple[int, int]] = []        # već pokrivena mesta u pitanju
+            for lbl in sorted(candidates, key=lambda l: (-len(l), l)):
+                spans = [
+                    sp for sp in self._spans(lbl, hay)
+                    if not any(a <= sp[0] and sp[1] <= b for a, b in taken)
+                ]
+                if not spans:
+                    continue                         # nije cela reč, ili je deo dužeg poklapanja
+                taken.extend(spans)
                 for iri, label, lang in table[lbl]:
-                    if iri in seen:
-                        continue
-                    seen.add(iri)
-                    hits.append(ConceptHit(iri, label, lang, lbl, exact))
+                    if iri not in seen:
+                        seen.add(iri)
+                        hits.append(ConceptHit(iri, label, lang, lbl, exact))
                 if len(hits) >= limit:
                     return hits[:limit]
         return hits[:limit]
