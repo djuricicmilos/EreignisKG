@@ -42,8 +42,7 @@ class OxigraphSource(GraphSource):
             self.store.bulk_load(
                 path=str(path),
                 format=self._ox.RdfFormat.TURTLE,
-                to_graph=graph,
-                lenient=True,
+                to_graph=graph
             )
             log.info("  gotovo, %.0fs", time.time() - t0)
         self.store.flush()

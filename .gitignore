@@ -261,3 +261,5 @@ Thumbs.db
 !/knowledge_graph/data/all/README.md
 !/knowledge_graph/data/merged_round_1/
 !/knowledge_graph/data/merged_round_1/README.md
+
+/graphrag/local_search/storage/oxigraph/
