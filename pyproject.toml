@@ -16,6 +16,7 @@ dependencies = [
     "rdflib>=7.0",
     "requests>=2.34.2",
     "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
 ]
 
 [tool.uv]
